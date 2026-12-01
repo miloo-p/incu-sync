@@ -89,14 +89,23 @@
     <div class="interface-container__screw"></div>
   </div>
 </section>
+<section class="export-container">
+  <div class="export-container__wrapper">
+    <div>
+      <h2 class="export-container__headline">Reclaim your sound!</h2>
+    </div>
+    <div class="export-container__export">
+      <app-export-btn
+        class="export-container__exportbtn"
+        [disabled]="!eqService.hasHearingLoss()"
+        (btnClick)="configDownload()"
+      ></app-export-btn>
 
-<app-export-btn
-  [disabled]="!eqService.hasHearingLoss()"
-  (btnClick)="configDownload()"
-></app-export-btn>
-
-<p class="volume-warning">
-  With strong boosts, you need to adjust your volume. Turn it down before you start, then raise it
-  slowly to a comfortable level. The pre-amp only prevents clipping, it doesn’t control how loud it
-  gets, so adjusting the volume is up to you.
-</p>
+      <p class="export-container__warning">
+        With strong boosts, you need to adjust your volume. Turn it down before you start, then
+        raise it slowly to a comfortable level. The pre-amp only prevents clipping, it doesn’t
+        control how loud it gets, so adjusting the volume is up to you.
+      </p>
+    </div>
+  </div>
+</section>

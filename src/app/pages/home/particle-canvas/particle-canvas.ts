@@ -50,7 +50,7 @@ const PROJECTION_OFFSET_Y = 200;
 /** Horizontal anchor of the grid within the tool section (0 = left edge, 1 = right edge). */
 const GRID_ANCHOR_X = 0.25;
 
-/** Vertical anchor of the grid within the tool section (0 = top edge, 1 = bottom edge). */
+/** Vertical anchor of the grid within the device panel (0 = top edge, 1 = bottom edge). */
 const GRID_ANCHOR_Y = 0.72;
 
 /** Viewport height fraction the tool's top edge reaches when the grid is complete. */
@@ -371,8 +371,11 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
   /** Progress of the cloud-to-grid transition from 0 to 1, driven by the tool's scroll position. */
   private scrollFactor: number = 0;
 
-  /** Tool section the grid is placed next to. */
+  /** Tool section the grid is placed next to; drives the horizontal position, forming and fading. */
   private tool: Element | null = null;
+
+  /** Device panel inside the tool; drives only the vertical position, so content below it can't move the grid. */
+  private panel: Element | null = null;
 
   /** Projection centre of the finished grid in px, anchored to the tool. */
   private gridCenter = { x: 0, y: 0 };
@@ -412,8 +415,9 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
     const canvas = this.canvasRef.nativeElement;
     this.ctx = canvas.getContext('2d')!;
     this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    // shortcut: couples to the sibling's selector in home.html; update it if the home layout changes
+    // shortcut: couples to the selectors in home.html and app-interface.html; update them if that layout changes.
     this.tool = document.querySelector('app-app-interface');
+    this.panel = document.querySelector('app-app-interface .interface-container');
     this.resizeCanvas();
     this.initParticles();
     this.startLoop();
@@ -445,13 +449,14 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
   onScroll(): void {
     if (!this.tool) return;
     const rect = this.tool.getBoundingClientRect();
+    const panelRect = this.panel?.getBoundingClientRect() ?? rect;
     const vh = window.innerHeight;
 
     this.scrollFactor = clamp01((vh * FORM_START_Y - rect.top) / (vh * (FORM_START_Y - FORM_END_Y)));
     this.fadeOpacity = clamp01(rect.bottom / (vh * FADE_START_Y));
     this.gridCenter = {
       x: rect.left + rect.width * GRID_ANCHOR_X,
-      y: rect.top + rect.height * GRID_ANCHOR_Y,
+      y: panelRect.top + panelRect.height * GRID_ANCHOR_Y,
     };
   }
 

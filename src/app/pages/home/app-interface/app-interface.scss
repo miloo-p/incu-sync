@@ -216,11 +216,32 @@
   }
 }
 
-// Volume hint below the export button (step 5)
-.volume-warning {
-  max-width: 32rem;
-  margin-top: var(--space-sm);
+.export-container {
+  @include flexbox(column, center, center);
+  padding-top: 3rem;
+  &__wrapper {
+    @include flexbox(row, space-between, center);
+    width: 100%;
+  }
 
-  color: var(--text-secondary);
-  font-size: var(--fs-small);
+  &__headline {
+    font-size: var(--fs-d1);
+  }
+
+  &__export {
+    @include flexbox(column, center, center);
+    text-align: center;
+  }
+
+  &__exportbtn {
+    padding-block: 5rem 2rem;
+  }
+
+  &__warning {
+    max-width: 600px;
+    margin-top: var(--space-sm);
+
+    color: var(--text-secondary);
+    font-size: var(--fs-small);
+  }
 }

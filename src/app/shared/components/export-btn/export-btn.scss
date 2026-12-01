@@ -1,4 +1,7 @@
 @use '../../../../styles/abstracts/mixins' as *;
+:host {
+  display: block;
+}
 
 .btn-export {
   @include flexbox(row, center, center);
