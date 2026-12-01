@@ -216,7 +216,7 @@
 
 .export-container {
   @include flexbox(column, center, center);
-  padding-top: 3rem;
+  padding-block: 3rem;
   &__wrapper {
     @include flexbox(row, space-between, center);
     width: 100%;
