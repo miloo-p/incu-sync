@@ -9,8 +9,6 @@
   margin: 0 0 0 auto;
 
   padding: 1rem;
-  background: #ada996;
-  background: -webkit-linear-gradient(to right, #eaeaea, #dbdbdb, #f2f2f2, #ada996);
   background: linear-gradient(to right, #eaeaea, #dbdbdb, #f2f2f2, #ada996);
   border-radius: var(--radius-sm);
   backdrop-filter: blur(12px);
@@ -225,7 +223,52 @@
   }
 
   &__headline {
+    position: relative;
+    isolation: isolate;
     font-size: var(--fs-d1);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: -1rem;
+      width: 60%;
+      z-index: -1;
+      filter: blur(6rem);
+      pointer-events: none;
+      animation: cloudMorph 9s ease-in-out infinite alternate;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+
+    &::before {
+      left: 0;
+      background: var(--clr-ear-left-glow);
+    }
+
+    &::after {
+      right: 0;
+      background: var(--clr-ear-right-glow);
+      animation-duration: 13s;
+      animation-delay: -5s;
+    }
+  }
+
+  @keyframes cloudMorph {
+    0% {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    50% {
+      border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+      transform: translate(0.75rem, -0.5rem) rotate(8deg) scale(1.08);
+    }
+    100% {
+      border-radius: 50% 50% 40% 60% / 40% 50% 60% 50%;
+      transform: translate(-0.5rem, 0.5rem) rotate(-6deg) scale(0.95);
+    }
   }
 
   &__export {

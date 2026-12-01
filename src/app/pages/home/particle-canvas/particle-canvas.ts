@@ -415,9 +415,6 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
     const canvas = this.canvasRef.nativeElement;
     this.ctx = canvas.getContext('2d')!;
     this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    // shortcut: couples to the selectors in home.html and app-interface.html; update them if that layout changes.
-    this.tool = document.querySelector('app-app-interface');
-    this.panel = document.querySelector('app-app-interface .interface-container');
     this.resizeCanvas();
     this.initParticles();
     this.startLoop();
@@ -447,6 +444,12 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
    */
   @HostListener('window:scroll')
   onScroll(): void {
+    // shortcut: couples to the selectors in home.html and app-interface.html; update them if that layout changes.
+    // Looked up lazily and again whenever hot reload has rebuilt the tool's markup (stale elements measure 0).
+    if (!this.panel?.isConnected) {
+      this.tool = document.querySelector('app-app-interface');
+      this.panel = document.querySelector('app-app-interface .interface-container');
+    }
     if (!this.tool) return;
     const rect = this.tool.getBoundingClientRect();
     const panelRect = this.panel?.getBoundingClientRect() ?? rect;
