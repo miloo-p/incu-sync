@@ -9,10 +9,10 @@ describe('calculatePogoGain', () => {
     const at4000 = calculatePogoGain(4000, 40);
 
     // Prüfen
-    expect(at250).toBe(0); // 7.5 - 10 = -2.5, cut off at 0
-    expect(at500).toBe(10); // 15 - 5
-    expect(at1000).toBe(7.5); // 7.5 - 0
-    expect(at4000).toBe(20); // 20 - 0
+    expect(at250).toBe(0);
+    expect(at500).toBe(10);
+    expect(at1000).toBe(7.5);
+    expect(at4000).toBe(20);
   });
 
   it('subtracts 10 dB at 125 Hz like at 250 Hz', () => {
@@ -20,7 +20,7 @@ describe('calculatePogoGain', () => {
     const result = calculatePogoGain(125, 40);
 
     // Prüfen
-    expect(result).toBe(10); // 20 - 10
+    expect(result).toBe(10);
   });
 
   it('never returns a negative gain', () => {
@@ -28,7 +28,7 @@ describe('calculatePogoGain', () => {
     const result = calculatePogoGain(125, 0);
 
     // Prüfen
-    expect(result).toBe(0); // 0 - 10 = -10, cut off at 0
+    expect(result).toBe(0);
   });
 
   it('caps the gain at 30 dB', () => {
@@ -36,6 +36,6 @@ describe('calculatePogoGain', () => {
     const result = calculatePogoGain(4000, 120);
 
     // Prüfen
-    expect(result).toBe(30); // 60 - 0 = 60, cut off at 30
+    expect(result).toBe(30);
   });
 });

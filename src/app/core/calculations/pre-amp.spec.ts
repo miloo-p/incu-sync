@@ -10,7 +10,7 @@ describe('calculatePreAmp', () => {
     const result = calculatePreAmp([...leftGains, ...rightGains]);
 
     // Prüfen
-    expect(result).toBe(-21); // -20 - 1
+    expect(result).toBe(-21);
   });
 
   it('rounds down to a whole dB', () => {
@@ -18,7 +18,7 @@ describe('calculatePreAmp', () => {
     const result = calculatePreAmp([29.4, 3]);
 
     // Prüfen
-    expect(result).toBe(-31); // -29.4 - 1 = -30.4, rounded down
+    expect(result).toBe(-31);
   });
 
   it('stays at -1 dB when there are no gains', () => {
@@ -26,6 +26,6 @@ describe('calculatePreAmp', () => {
     const result = calculatePreAmp([]);
 
     // Prüfen
-    expect(result).toBe(-1); // only the headroom
+    expect(result).toBe(-1);
   });
 });

@@ -127,7 +127,7 @@ describe('buildEqualizerConfiguration', () => {
     // Ausführen
     const result = buildEqualizerConfiguration(example);
 
-    // Prüfen: without the 16000 point, GraphicEQ would keep 30 dB up to 20 kHz
+    // Prüfen
     expect(result).toContain('GraphicEQ: 4000 30; 8000 30; 16000 0\n');
   });
 });

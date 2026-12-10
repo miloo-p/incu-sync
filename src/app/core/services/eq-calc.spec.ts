@@ -97,14 +97,14 @@ describe('EqCalc', () => {
     // Vorbereiten
     const before = service.exportConfig();
 
-    // Ausführen: the right ear (active by default) gets 40 dB HL at 1 kHz
+    // Ausführen
     service.updateValue(3, 40);
     const after = service.exportConfig();
 
     // Prüfen
-    expect(before.preAmp).toBe(-1); // no gain yet, only the headroom
-    expect(after.preAmp).toBe(-21); // POGO target 20 dB + 1 dB headroom
-    expect(after.rightEar[3].gain).toBe(20); // the POGO target goes into the export unchanged
+    expect(before.preAmp).toBe(-1);
+    expect(after.preAmp).toBe(-21);
+    expect(after.rightEar[3].gain).toBe(20);
     expect(after.leftEar.every((filter) => filter.gain === 0)).toBe(true);
     expect(before.volumeWarning).toBe(false);
     expect(after.volumeWarning).toBe(true); // 20 dB gain reaches the warning

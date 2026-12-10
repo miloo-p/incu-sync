@@ -21,7 +21,7 @@ describe('Hero', () => {
   });
 
   it('scrolls the audiogram device into view when the CTA is clicked', () => {
-    // Vorbereiten: a stand-in for the device panel that AppInterface renders next to the hero
+    // Vorbereiten
     const tool = document.createElement('app-app-interface');
     const panel = document.createElement('section');
     panel.className = 'interface-container';

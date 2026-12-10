@@ -19,7 +19,6 @@ const CORRECTION_ROUNDS = 100;
 function peakingFilterDb(filter: FilterConfig, frequency: number): number {
   const amplitude = 10 ** (filter.gain / 40);
   const ratio = frequency / filter.frequency;
-  // 0 exactly at the center frequency, growing the further away we are.
   const offCenter = (1 - ratio ** 2) ** 2;
   const numerator = offCenter + ((amplitude * ratio) / filter.qFactor) ** 2;
   const denominator = offCenter + (ratio / (amplitude * filter.qFactor)) ** 2;
@@ -51,7 +50,6 @@ export function combinedGainDb(filters: FilterConfig[], frequency: number): numb
 export function correctFilterGains(targets: FilterConfig[]): FilterConfig[] {
   let filters = targets;
   for (let round = 0; round < CORRECTION_ROUNDS; round++) {
-    // Inside map, `filters` is still last round's array, so the order of the filters doesn't matter.
     filters = filters.map((filter, i) => ({
       ...filter,
       gain: filter.gain + targets[i].gain - combinedGainDb(filters, filter.frequency),

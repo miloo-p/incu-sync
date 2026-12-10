@@ -89,7 +89,6 @@ export class EqCalc {
    * @param newDbValue - New threshold in dB HL.
    */
   updateValue(index: number, newDbValue: number): void {
-    // A new array, not a changed one: a signal only notifies when its value is a different object.
     this.activeEar().update((values) => values.map((value, i) => (i === index ? newDbValue : value)));
     if (this.earsLinked()) this.copyToOtherEar();
   }

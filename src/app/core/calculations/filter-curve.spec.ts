@@ -14,7 +14,7 @@ describe('combinedGainDb', () => {
   });
 
   it('is half the gain half an octave away', () => {
-    // Vorbereiten: Q = √2 means exactly one octave wide
+    // Vorbereiten
     const filters: FilterConfig[] = [{ frequency: 1000, gain: 6, qFactor: Math.SQRT2 }];
 
     // Ausführen
@@ -37,12 +37,11 @@ describe('combinedGainDb', () => {
     const result = combinedGainDb(filters, 1000);
 
     // Prüfen
-    expect(result).toBeCloseTo(25, 1); // 20 of its own + 5 from the 2 kHz neighbour
+    expect(result).toBeCloseTo(25, 1);
   });
 });
 
 describe('correctFilterGains', () => {
-  // POGO targets for a sloping hearing loss of 0/0/10/20/40/60/60 dB HL
   const targets: FilterConfig[] = [
     { frequency: 125, gain: 0, qFactor: 1.41 },
     { frequency: 250, gain: 0, qFactor: 1.41 },

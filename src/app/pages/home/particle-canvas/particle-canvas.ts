@@ -444,7 +444,6 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
    */
   @HostListener('window:scroll')
   onScroll(): void {
-    // Hot reload rebuilds the markup, so detached elements are looked up again.
     if (!this.panel?.isConnected) {
       this.tool = document.querySelector('app-app-interface');
       this.panel = document.querySelector('app-app-interface .interface-container');

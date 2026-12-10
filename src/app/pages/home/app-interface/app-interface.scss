@@ -60,8 +60,6 @@
   gap: var(--space-md);
   justify-content: center;
 
-  // Ear button: a small dark hardware key with an LED strip, labelled on the panel below it.
-  // The key stays pressed in while its ear is active.
   &__ear {
     @include flexbox(column, center, center, var(--space-sm));
     padding: 0;
@@ -124,7 +122,6 @@
         box-shadow 300ms ease-out;
     }
 
-    // Light the lit LED spills onto the top of the key; fades in and out instead of switching.
     &::after {
       content: '';
       position: absolute;
@@ -141,7 +138,6 @@
     }
   }
 
-  // Audiogram symbol on the key (O = right, X = left); unlit until its ear is active.
   &__symbol {
     color: var(--neutral-600);
     font-family: var(--ff-sans);
@@ -157,7 +153,6 @@
     background: linear-gradient(to bottom, var(--neutral-600), var(--neutral-800));
   }
 
-  // A raised key travels all the way down when pressed and stays sunk into the panel while active.
   &__ear:active &__key,
   &__ear.active &__key {
     transform: translateY(3px);
@@ -168,7 +163,6 @@
     background: linear-gradient(to bottom, var(--neutral-800), var(--neutral-700));
   }
 
-  // The light comes on just after the key has landed, like a real backlight; switching off is immediate.
   &__ear.active &__key::before,
   &__ear.active &__key::after,
   &__ear.active &__symbol {
@@ -202,7 +196,6 @@
   }
 }
 
-// Small studio switch on its own line below the ear buttons; lights up like an active LED when on.
 .ear-link {
   @include flexbox(row, center, center, var(--space-sm));
   flex-basis: 100%;
