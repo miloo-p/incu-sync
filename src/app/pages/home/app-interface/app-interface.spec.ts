@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { EqCalc } from '../../../core/services/eq-calc';
 import { AppInterface } from './app-interface';
 
 describe('AppInterface', () => {
@@ -18,5 +19,20 @@ describe('AppInterface', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('shows the gain of every band below its input', async () => {
+    // Vorbereiten
+    const service = TestBed.inject(EqCalc);
+
+    // Ausführen
+    service.updateValue(4, 55);
+    await fixture.whenStable();
+
+    // Prüfen
+    const gains = [...fixture.nativeElement.querySelectorAll('.input-column__gain')].map(
+      (gain: HTMLElement) => gain.textContent?.trim(),
+    );
+    expect(gains).toEqual(['0', '0', '0', '0', '+27.5', '0', '0']);
   });
 });

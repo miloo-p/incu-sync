@@ -8,7 +8,7 @@ const BASS_CORRECTION_DB: Record<number, number> = { 125: -10, 250: -10, 500: -5
  * Largest boost per frequency in dB. Above this, headphones start to distort,
  * and a hearing aid is the better solution anyway.
  */
-const MAX_GAIN_DB = 30;
+export const MAX_GAIN_DB = 30;
 
 /**
  * Calculates the boost for one frequency with the POGO formula

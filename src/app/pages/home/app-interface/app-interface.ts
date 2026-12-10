@@ -4,11 +4,12 @@ import { buildEqualizerConfiguration } from '../../../core/generators/equalizer-
 import { EqCalc } from '../../../core/services/eq-calc';
 import { Export } from '../../../core/services/export';
 import { ExportBtn } from '../../../shared/components/export-btn/export-btn';
+import { PanelStatus } from './panel-status/panel-status';
 
 @Component({
   selector: 'app-app-interface',
   standalone: true,
-  imports: [ExportBtn],
+  imports: [ExportBtn, PanelStatus],
   templateUrl: './app-interface.html',
   styleUrl: './app-interface.scss',
 })
@@ -59,6 +60,17 @@ export class AppInterface {
     const usableHeight = this.svgHeight - this.paddingY * 2;
     const percentage = dbValue / 120;
     return this.paddingY + percentage * usableHeight;
+  }
+
+  /**
+   * Formats a band's gain for the readout below its input, rounded like in the export.
+   *
+   * @param gain - Gain in dB, 0 or higher.
+   * @returns E.g. `+27.5`, or `0` if the band isn't boosted.
+   */
+  formatGain(gain: number): string {
+    const rounded = Number(gain.toFixed(1));
+    return rounded > 0 ? `+${rounded}` : '0';
   }
 
   getPolylinePoints(dbArray: number[]): string {

@@ -50,14 +50,17 @@ export class EqCalc {
     right: this.toPogoTargets(this.rightEarDb()),
   }));
 
+  /** The POGO targets of the active ear, one per frequency; their gains are what the export writes. */
+  readonly activeEarTargets = computed(() => {
+    const { left, right } = this.pogoTargets();
+    return this.activeChannel() === 'right' ? right : left;
+  });
+
   /**
    * Peaking filters (Q 1.41) of the active ear, corrected so that together they hit the POGO targets.
    * They give the EQ curve its smooth shape and are what the A/B player will use.
    */
-  readonly activeEarFilters = computed(() => {
-    const { left, right } = this.pogoTargets();
-    return correctFilterGains(this.activeChannel() === 'right' ? right : left);
-  });
+  readonly activeEarFilters = computed(() => correctFilterGains(this.activeEarTargets()));
 
   /**
    * True as soon as one POGO gain reaches `VOLUME_WARNING_GAIN_DB`. The pre-amp only prevents

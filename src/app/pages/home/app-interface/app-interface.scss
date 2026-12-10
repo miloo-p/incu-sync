@@ -406,6 +406,12 @@
       }
     }
   }
+
+  .input-column__gain {
+    color: color-mix(in srgb, var(--text-inverse) 55%, transparent);
+    font-family: monospace;
+    font-size: var(--fs-small);
+  }
 }
 
 .export-container {

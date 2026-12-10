@@ -18,6 +18,9 @@
           "
           (input)="onInputChange(i, $event)"
         />
+        <span class="input-column__gain">{{
+          formatGain(eqService.activeEarTargets()[i].gain)
+        }}</span>
       </div>
     }
   </div>
@@ -71,6 +74,8 @@
       }
     </svg>
   </div>
+
+  <app-panel-status />
 
   <div class="channel-toggle">
     <button

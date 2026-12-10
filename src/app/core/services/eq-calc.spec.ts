@@ -94,6 +94,20 @@ describe('EqCalc', () => {
     expect(at20).toBe(true);
   });
 
+  it('gives the POGO gain of the active ear for every band', () => {
+    // Vorbereiten
+    service.updateValue(4, 55);
+
+    // Ausführen
+    const right = service.activeEarTargets().map((target) => target.gain);
+    service.setChannel('left');
+    const left = service.activeEarTargets().map((target) => target.gain);
+
+    // Prüfen
+    expect(right).toEqual([0, 0, 0, 0, 27.5, 0, 0]);
+    expect(left).toEqual([0, 0, 0, 0, 0, 0, 0]);
+  });
+
   it('gives the peaking filters of the active ear for the EQ curve', () => {
     // Vorbereiten
     service.updateValue(3, 40);

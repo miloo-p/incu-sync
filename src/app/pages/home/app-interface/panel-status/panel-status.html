@@ -1,0 +1,32 @@
+<div class="panel-status">
+  <div class="panel-status__item">
+    <span class="panel-status__label">Pre-amp</span>
+    <div
+      class="panel-status__meter"
+      role="meter"
+      aria-label="Pre-amp"
+      [attr.aria-valuenow]="preAmp()"
+      [attr.aria-valuemin]="lowestPreAmp"
+      aria-valuemax="0"
+      [attr.aria-valuetext]="preAmp() + ' dB'"
+    >
+      @for (segment of segments; track segment) {
+        <span
+          class="panel-status__segment"
+          [class.panel-status__segment--on]="segment < litSegments()"
+        ></span>
+      }
+      <span class="panel-status__readout">{{ preAmp() }} dB</span>
+    </div>
+  </div>
+
+  <div class="panel-status__item">
+    <span
+      class="panel-status__led"
+      [class.panel-status__led--on]="eqService.needsVolumeWarning()"
+      role="img"
+      [attr.aria-label]="eqService.needsVolumeWarning() ? 'High gain: on' : 'High gain: off'"
+    ></span>
+    <span class="panel-status__label">High gain</span>
+  </div>
+</div>
