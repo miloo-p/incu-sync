@@ -1,6 +1,41 @@
 <section class="interface-container">
-  <div class="interface-container__screwwrapper">
+  <div class="interface-container__strip">
     <div class="interface-container__screw"></div>
+    <div class="channel-toggle" [class.channel-toggle--linked]="eqService.earsLinked()">
+      <button
+        type="button"
+        class="channel-toggle__ear channel-toggle__ear--right"
+        [class.active]="eqService.earsLinked() || eqService.activeChannel() === 'right'"
+        (click)="selectEar('right')"
+      >
+        <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">O</span></span>
+        Right ear
+      </button>
+      <label class="ear-link">
+        <span class="ear-link__bridge">
+          <span class="ear-link__wire ear-link__wire--right"></span>
+          <input
+            type="checkbox"
+            role="switch"
+            class="ear-link__switch"
+            [checked]="eqService.earsLinked()"
+            [disabled]="!eqService.canLinkEars()"
+            (change)="onEarLinkChange($event)"
+          />
+          <span class="ear-link__wire ear-link__wire--left"></span>
+        </span>
+        Same for both ears
+      </label>
+      <button
+        type="button"
+        class="channel-toggle__ear channel-toggle__ear--left"
+        [class.active]="eqService.earsLinked() || eqService.activeChannel() === 'left'"
+        (click)="selectEar('left')"
+      >
+        <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">X</span></span>
+        Left ear
+      </button>
+    </div>
     <div class="interface-container__screw"></div>
   </div>
   <div class="manual-input-grid">
@@ -48,13 +83,13 @@
       <polyline
         [attr.points]="getPolylinePoints(eqService.leftEarDb())"
         class="line-left"
-        [class.faded]="eqService.activeChannel() === 'right'"
+        [class.faded]="!eqService.earsLinked() && eqService.activeChannel() === 'right'"
       />
 
       <polyline
         [attr.points]="getPolylinePoints(eqService.rightEarDb())"
         class="line-right"
-        [class.faded]="eqService.activeChannel() === 'left'"
+        [class.faded]="!eqService.earsLinked() && eqService.activeChannel() === 'left'"
       />
 
       @for (freq of eqService.frequencies; track freq; let i = $index) {
@@ -75,45 +110,12 @@
     </svg>
   </div>
 
-  <div class="interface-container__controls">
-    <app-adaptation-knob />
-    <app-panel-status />
-  </div>
-
-  <div class="channel-toggle">
-    <button
-      type="button"
-      class="channel-toggle__ear channel-toggle__ear--right"
-      [class.active]="eqService.activeChannel() === 'right'"
-      (click)="eqService.setChannel('right')"
-    >
-      <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">O</span></span>
-      Right ear
-    </button>
-    <button
-      type="button"
-      class="channel-toggle__ear channel-toggle__ear--left"
-      [class.active]="eqService.activeChannel() === 'left'"
-      (click)="eqService.setChannel('left')"
-    >
-      <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">X</span></span>
-      Left ear
-    </button>
-    <label class="ear-link">
-      <input
-        type="checkbox"
-        role="switch"
-        class="ear-link__switch"
-        [checked]="eqService.earsLinked()"
-        [disabled]="!eqService.canLinkEars()"
-        (change)="onEarLinkChange($event)"
-      />
-      Same for both ears
-    </label>
-  </div>
-
-  <div class="interface-container__screwwrapper">
+  <div class="interface-container__strip interface-container__strip--bottom">
     <div class="interface-container__screw"></div>
+    <div class="interface-container__controls">
+      <app-adaptation-knob />
+      <app-panel-status />
+    </div>
     <div class="interface-container__screw"></div>
   </div>
 </section>

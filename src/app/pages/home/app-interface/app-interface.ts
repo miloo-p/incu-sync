@@ -96,6 +96,17 @@ export class AppInterface {
   }
 
   /**
+   * Selects one ear for editing. While both ears are linked, pressing one of them unlinks them,
+   * so the pressed key is the only one left active.
+   *
+   * @param channel - The ear whose key was pressed.
+   */
+  selectEar(channel: 'right' | 'left'): void {
+    if (this.eqService.earsLinked()) this.eqService.setEarsLinked(false);
+    this.eqService.setChannel(channel);
+  }
+
+  /**
    * Links or unlinks both ears when the switch is flipped.
    *
    * @param event - The change event of the switch.
