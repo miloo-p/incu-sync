@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { combinedGainDb } from '../calculations/filter-curve';
 import { EqCalc } from './eq-calc';
 
 describe('EqCalc', () => {
@@ -91,6 +92,21 @@ describe('EqCalc', () => {
     // Prüfen
     expect(at19).toBe(false);
     expect(at20).toBe(true);
+  });
+
+  it('gives the peaking filters of the active ear for the EQ curve', () => {
+    // Vorbereiten
+    service.updateValue(3, 40);
+
+    // Ausführen
+    const right = service.activeEarFilters();
+    service.setChannel('left');
+    const left = service.activeEarFilters();
+
+    // Prüfen
+    expect(combinedGainDb(right, 1000)).toBeCloseTo(20, 1);
+    expect(right.every((filter) => filter.qFactor === 1.41)).toBe(true);
+    expect(combinedGainDb(left, 1000)).toBeCloseTo(0, 1);
   });
 
   it('recalculates the export config when the audiogram changes', () => {

@@ -1,4 +1,5 @@
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, computed, HostListener, inject } from '@angular/core';
+import { combinedGainDb } from '../../../core/calculations/filter-curve';
 import { buildEqualizerConfiguration } from '../../../core/generators/equalizer-apo';
 import { EqCalc } from '../../../core/services/eq-calc';
 import { Export } from '../../../core/services/export';
@@ -21,6 +22,32 @@ export class AppInterface {
   private readonly paddingY = 40;
 
   draggingIndex: number | null = null;
+
+  /** Points per octave the EQ curve is sampled at; enough to show the rounded Q shape between the bands. */
+  private readonly curveStepsPerOctave = 16;
+
+  /**
+   * The EQ curve of the active ear as SVG geometry, drawn behind the audiogram on the same dB scale.
+   * Its rounded slopes come from the Q of the peaking filters.
+   */
+  protected readonly eqCurve = computed(() => {
+    const filters = this.eqService.activeEarFilters();
+    const octaves = this.eqService.frequencies.length - 1;
+    const lowestFrequency = this.eqService.frequencies[0];
+    const points: string[] = [];
+
+    for (let step = 0; step <= octaves * this.curveStepsPerOctave; step++) {
+      const octave = step / this.curveStepsPerOctave;
+      const gain = combinedGainDb(filters, lowestFrequency * 2 ** octave);
+      points.push(`${this.getXPosition(octave)},${this.getYPosition(gain)}`);
+    }
+
+    const baseline = this.getYPosition(0);
+    return {
+      line: points.join(' '),
+      area: `M ${this.getXPosition(0)},${baseline} L ${points.join(' L ')} L ${this.getXPosition(octaves)},${baseline} Z`,
+    };
+  });
 
   getXPosition(index: number): number {
     const usableWidth = this.svgWidth - this.paddingX * 2;

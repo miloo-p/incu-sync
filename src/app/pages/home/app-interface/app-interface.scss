@@ -322,6 +322,24 @@
       opacity: 0.15;
     }
 
+    .eq-curve {
+      --ear: var(--clr-ear-right);
+
+      &--left {
+        --ear: var(--clr-ear-left);
+      }
+
+      &__area {
+        fill: color-mix(in srgb, var(--ear) 15%, transparent);
+      }
+
+      &__line {
+        fill: none;
+        stroke: color-mix(in srgb, var(--ear) 50%, transparent);
+        stroke-width: 2;
+      }
+    }
+
     .drag-handle {
       fill: white;
       stroke: var(--tinted-gray-300);

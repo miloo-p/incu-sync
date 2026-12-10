@@ -37,6 +37,11 @@
         }
       </g>
 
+      <g class="eq-curve" [class.eq-curve--left]="eqService.activeChannel() === 'left'">
+        <path class="eq-curve__area" [attr.d]="eqCurve().area" />
+        <polyline class="eq-curve__line" [attr.points]="eqCurve().line" />
+      </g>
+
       <polyline
         [attr.points]="getPolylinePoints(eqService.leftEarDb())"
         class="line-left"
