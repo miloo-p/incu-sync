@@ -70,17 +70,21 @@
   <div class="channel-toggle">
     <button
       type="button"
+      class="channel-toggle__ear channel-toggle__ear--right"
       [class.active]="eqService.activeChannel() === 'right'"
       (click)="eqService.setChannel('right')"
     >
-      Right ear (O)
+      <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">O</span></span>
+      Right ear
     </button>
     <button
       type="button"
+      class="channel-toggle__ear channel-toggle__ear--left"
       [class.active]="eqService.activeChannel() === 'left'"
       (click)="eqService.setChannel('left')"
     >
-      Left ear (X)
+      <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">X</span></span>
+      Left ear
     </button>
     <label class="ear-link">
       <input
