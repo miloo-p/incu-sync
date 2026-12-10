@@ -94,6 +94,19 @@ describe('EqCalc', () => {
     expect(at20).toBe(true);
   });
 
+  it('scales every POGO gain and the pre-amp by the acclimatization level', () => {
+    // Vorbereiten
+    service.updateValue(4, 55);
+
+    // Ausführen
+    service.setAcclimatization(0.4);
+
+    // Prüfen
+    expect(service.activeEarTargets()[4].gain).toBeCloseTo(11);
+    expect(service.exportConfig().preAmp).toBe(-12);
+    expect(service.exportConfig().rightEar[4].gain).toBeCloseTo(11);
+  });
+
   it('gives the POGO gain of the active ear for every band', () => {
     // Vorbereiten
     service.updateValue(4, 55);

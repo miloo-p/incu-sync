@@ -1,0 +1,34 @@
+<div class="adaptation-knob">
+  <div class="adaptation-knob__dial">
+    @for (detent of detents; track detent.level; let i = $index) {
+      <span
+        class="adaptation-knob__mark"
+        [class.adaptation-knob__mark--active]="i === index()"
+        [style.--angle]="detent.angle + 'deg'"
+        aria-hidden="true"
+        (click)="select(i)"
+        >{{ detent.percent }}</span
+      >
+    }
+    <div
+      class="adaptation-knob__cap"
+      role="slider"
+      tabindex="0"
+      aria-label="Adaptation"
+      [attr.aria-valuemin]="detents[0].percent"
+      [attr.aria-valuemax]="detents[detents.length - 1].percent"
+      [attr.aria-valuenow]="current().percent"
+      [attr.aria-valuetext]="current().percent + ' %'"
+      (keydown)="onKeydown($event)"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp()"
+      (pointercancel)="onPointerCancel()"
+    >
+      <span class="adaptation-knob__rotor" [style.--rotation]="current().angle + 'deg'">
+        <span class="adaptation-knob__pointer"></span>
+      </span>
+    </div>
+  </div>
+  <span class="adaptation-knob__label">Adaptation %</span>
+</div>

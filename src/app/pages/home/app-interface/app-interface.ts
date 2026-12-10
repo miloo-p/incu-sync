@@ -4,12 +4,13 @@ import { buildEqualizerConfiguration } from '../../../core/generators/equalizer-
 import { EqCalc } from '../../../core/services/eq-calc';
 import { Export } from '../../../core/services/export';
 import { ExportBtn } from '../../../shared/components/export-btn/export-btn';
+import { AdaptationKnob } from './adaptation-knob/adaptation-knob';
 import { PanelStatus } from './panel-status/panel-status';
 
 @Component({
   selector: 'app-app-interface',
   standalone: true,
-  imports: [ExportBtn, PanelStatus],
+  imports: [AdaptationKnob, ExportBtn, PanelStatus],
   templateUrl: './app-interface.html',
   styleUrl: './app-interface.scss',
 })

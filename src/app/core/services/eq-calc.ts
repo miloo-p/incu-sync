@@ -13,6 +13,12 @@ const OCTAVE_Q = 1.41;
  */
 const VOLUME_WARNING_GAIN_DB = 20;
 
+/**
+ * Selectable acclimatization levels: the share of the full POGO gain that is used.
+ * Like hearing aid fittings, new users can start lower and step up while they get used to the sound.
+ */
+export const ACCLIMATIZATION_LEVELS: readonly number[] = [0.2, 0.4, 0.6, 0.8, 1];
+
 /** Holds the audiogram both ears are edited in and which ear is currently active. */
 @Injectable({
   providedIn: 'root',
@@ -28,6 +34,9 @@ export class EqCalc {
 
   /** The ear that inputs and drag handles currently edit. */
   readonly activeChannel = signal<'right' | 'left'>('right');
+
+  /** Share of the full POGO gain in use, one of `ACCLIMATIZATION_LEVELS`. */
+  readonly acclimatization = signal(1);
 
   /** True as soon as one ear has a threshold above 0 dB HL; until then there is nothing to export. */
   readonly hasHearingLoss = computed(() =>
@@ -96,6 +105,15 @@ export class EqCalc {
   }
 
   /**
+   * Sets how much of the full POGO gain is used; gains, pre-amp, warning and export follow.
+   *
+   * @param level - One of `ACCLIMATIZATION_LEVELS`, e.g. 0.6 for 60 %.
+   */
+  setAcclimatization(level: number): void {
+    this.acclimatization.set(level);
+  }
+
+  /**
    * Sets one threshold of the active ear.
    *
    * @param index - Position in `frequencies`.
@@ -141,7 +159,8 @@ export class EqCalc {
   }
 
   /**
-   * Turns the thresholds of one ear into one filter per frequency, with the POGO gain as its target.
+   * Turns the thresholds of one ear into one filter per frequency, with the POGO gain,
+   * scaled by the acclimatization level, as its target.
    *
    * @param hearingLossDb - Thresholds in dB HL, one per entry in `frequencies`.
    * @returns One octave-wide filter per frequency.
@@ -149,7 +168,7 @@ export class EqCalc {
   private toPogoTargets(hearingLossDb: number[]): FilterConfig[] {
     return this.frequencies.map((frequency, i) => ({
       frequency,
-      gain: calculatePogoGain(frequency, hearingLossDb[i]),
+      gain: calculatePogoGain(frequency, hearingLossDb[i]) * this.acclimatization(),
       qFactor: OCTAVE_Q,
     }));
   }

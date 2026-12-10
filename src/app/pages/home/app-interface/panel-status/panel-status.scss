@@ -5,9 +5,7 @@
 }
 
 .panel-status {
-  @include flexbox(row, space-between, center, var(--space-md));
-  flex-wrap: wrap;
-  padding-inline: var(--space-sm);
+  @include flexbox(column, center, flex-end, var(--space-md));
 
   &__item {
     @include flexbox(row, center, center, var(--space-sm));

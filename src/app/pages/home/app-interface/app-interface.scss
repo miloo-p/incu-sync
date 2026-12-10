@@ -24,6 +24,11 @@
     @include flexbox(row, space-between, center);
   }
 
+  &__controls {
+    @include flexbox(row, space-between, center, var(--space-lg));
+    padding-inline: var(--space-sm);
+  }
+
   &__screw {
     height: 1rem;
     width: 1rem;
