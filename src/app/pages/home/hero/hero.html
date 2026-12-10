@@ -12,7 +12,9 @@
     </p>
     <div class="hero__cta-group">
       <button
+        type="button"
         class="btn-primary"
+        (click)="scrollToTool()"
         (pointerenter)="ctaActive.set(true)"
         (pointerleave)="ctaActive.set(false)"
         (focus)="ctaActive.set(true)"
