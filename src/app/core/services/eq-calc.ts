@@ -1,4 +1,4 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal, WritableSignal } from '@angular/core';
 import { ExportConfig, FilterConfig } from '../../models/interfaces';
 import { calculatePogoGain } from '../calculations/pogo';
 import { calculatePreAmp } from '../calculations/pre-amp';
@@ -32,6 +32,16 @@ export class EqCalc {
   readonly hasHearingLoss = computed(() =>
     [...this.leftEarDb(), ...this.rightEarDb()].some((value) => value > 0),
   );
+
+  /** Whether both ears share the same thresholds; every edit then goes to both. */
+  readonly earsLinked = signal(false);
+
+  /** False only if linking would overwrite the other ear's values with an empty active ear. */
+  readonly canLinkEars = computed(() => {
+    const activeEmpty = this.activeEar()().every((value) => value === 0);
+    const otherEmpty = this.otherEar()().every((value) => value === 0);
+    return this.earsLinked() || !activeEmpty || otherEmpty;
+  });
 
   /** The POGO targets of both ears, one filter per frequency. Shared by the warning and the export. */
   private readonly pogoTargets = computed(() => ({
@@ -79,9 +89,43 @@ export class EqCalc {
    * @param newDbValue - New threshold in dB HL.
    */
   updateValue(index: number, newDbValue: number): void {
-    const ear = this.activeChannel() === 'right' ? this.rightEarDb : this.leftEarDb;
     // A new array, not a changed one: a signal only notifies when its value is a different object.
-    ear.update((values) => values.map((value, i) => (i === index ? newDbValue : value)));
+    this.activeEar().update((values) => values.map((value, i) => (i === index ? newDbValue : value)));
+    if (this.earsLinked()) this.copyToOtherEar();
+  }
+
+  /**
+   * Links or unlinks both ears. Linking copies the active ear to the other one,
+   * e.g. for a hearing loss that is the same on both sides.
+   *
+   * @param linked - Whether both ears should share the same thresholds from now on.
+   */
+  setEarsLinked(linked: boolean): void {
+    this.earsLinked.set(linked);
+    if (linked) this.copyToOtherEar();
+  }
+
+  /** Copies all thresholds of the active ear to the other ear. */
+  private copyToOtherEar(): void {
+    this.otherEar().set([...this.activeEar()()]);
+  }
+
+  /**
+   * The ear that inputs and drag handles currently edit.
+   *
+   * @returns The signal holding that ear's thresholds.
+   */
+  private activeEar(): WritableSignal<number[]> {
+    return this.activeChannel() === 'right' ? this.rightEarDb : this.leftEarDb;
+  }
+
+  /**
+   * The ear that is currently not edited.
+   *
+   * @returns The signal holding that ear's thresholds.
+   */
+  private otherEar(): WritableSignal<number[]> {
+    return this.activeChannel() === 'right' ? this.leftEarDb : this.rightEarDb;
   }
 
   /**

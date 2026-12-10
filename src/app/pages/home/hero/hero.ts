@@ -17,7 +17,6 @@ export class Hero {
    * Scrolls smoothly unless the user prefers reduced motion.
    */
   protected scrollToTool(): void {
-    // shortcut: couples to the selectors in home.html and app-interface.html, like the particle canvas; update both if that layout changes.
     const panel = document.querySelector('app-app-interface .interface-container');
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     panel?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });

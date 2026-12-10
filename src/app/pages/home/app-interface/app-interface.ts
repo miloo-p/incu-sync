@@ -55,6 +55,16 @@ export class AppInterface {
     this.eqService.updateValue(index, value);
   }
 
+  /**
+   * Links or unlinks both ears when the switch is flipped.
+   *
+   * @param event - The change event of the switch.
+   */
+  onEarLinkChange(event: Event): void {
+    const switchElement = event.target as HTMLInputElement;
+    this.eqService.setEarsLinked(switchElement.checked);
+  }
+
   startDrag(event: MouseEvent, index: number) {
     event.preventDefault();
     this.draggingIndex = index;

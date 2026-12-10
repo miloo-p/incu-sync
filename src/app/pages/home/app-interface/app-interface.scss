@@ -56,6 +56,7 @@
 // 1. Toggle Buttons
 .channel-toggle {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
 
@@ -80,6 +81,71 @@
       color: var(--text-inverse);
       box-shadow: var(--shadow-recess);
     }
+
+  }
+}
+
+// Small studio switch on its own line below the ear buttons; lights up like an active LED when on.
+.ear-link {
+  @include flexbox(row, center, center, var(--space-sm));
+  flex-basis: 100%;
+
+  color: var(--text-inverse);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  user-select: none;
+
+  &__switch {
+    appearance: none;
+    position: relative;
+    width: 2.25rem;
+    height: 1.25rem;
+    margin: 0;
+
+    border: 1px solid var(--tinted-gray-900);
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: var(--shadow-recess);
+    cursor: inherit;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0.15rem;
+      width: 0.85rem;
+      height: 0.85rem;
+
+      border-radius: 50%;
+      background: white;
+      box-shadow: var(--shadow-fader-cap);
+      transform: translateY(-50%);
+      transition: transform 0.2s ease;
+    }
+
+    &:checked {
+      background: var(--led-active);
+      box-shadow:
+        var(--shadow-recess),
+        0 0 8px var(--led-active);
+
+      &::before {
+        transform: translate(1rem, -50%);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--led-active);
+      outline-offset: 2px;
+    }
+  }
+
+  &:has(:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 }
 

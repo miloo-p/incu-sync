@@ -28,6 +28,45 @@ describe('EqCalc', () => {
     expect(service.rightEarDb()).toEqual([0, 0, 0, 0, 0, 0, 0]);
   });
 
+  it('copies the active ear to the other ear when both ears get linked', () => {
+    // Vorbereiten
+    service.updateValue(2, 40);
+    service.updateValue(5, 60);
+
+    // Ausführen
+    service.setEarsLinked(true);
+
+    // Prüfen
+    expect(service.leftEarDb()).toEqual([0, 0, 40, 0, 0, 60, 0]);
+  });
+
+  it('keeps linked ears in sync until they are unlinked', () => {
+    // Vorbereiten
+    service.setEarsLinked(true);
+
+    // Ausführen
+    service.updateValue(0, 10);
+    service.setEarsLinked(false);
+    service.updateValue(1, 30);
+
+    // Prüfen
+    expect(service.rightEarDb()).toEqual([10, 30, 0, 0, 0, 0, 0]);
+    expect(service.leftEarDb()).toEqual([10, 0, 0, 0, 0, 0, 0]);
+  });
+
+  it('does not offer linking when an empty ear would wipe the other one', () => {
+    // Vorbereiten
+    const bothEmpty = service.canLinkEars();
+    service.updateValue(4, 30);
+
+    // Ausführen
+    service.setChannel('left');
+
+    // Prüfen
+    expect(bothEmpty).toBe(true);
+    expect(service.canLinkEars()).toBe(false);
+  });
+
   it('knows when an ear has a hearing loss', () => {
     // Vorbereiten
     const before = service.hasHearingLoss();

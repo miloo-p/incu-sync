@@ -73,15 +73,26 @@
       [class.active]="eqService.activeChannel() === 'right'"
       (click)="eqService.setChannel('right')"
     >
-      Rechtes Ohr (O)
+      Right ear (O)
     </button>
     <button
       type="button"
       [class.active]="eqService.activeChannel() === 'left'"
       (click)="eqService.setChannel('left')"
     >
-      Linkes Ohr (X)
+      Left ear (X)
     </button>
+    <label class="ear-link">
+      <input
+        type="checkbox"
+        role="switch"
+        class="ear-link__switch"
+        [checked]="eqService.earsLinked()"
+        [disabled]="!eqService.canLinkEars()"
+        (change)="onEarLinkChange($event)"
+      />
+      Same for both ears
+    </label>
   </div>
 
   <div class="interface-container__screwwrapper">

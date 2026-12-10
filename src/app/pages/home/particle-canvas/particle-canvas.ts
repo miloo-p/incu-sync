@@ -90,8 +90,8 @@ const PULSE_PUSH_DISTANCE = 15;
 const PULSE_PUSH_RISE = 0.15;
 
 /**
- * Vertical position of the hero centre relative to the viewport height at scroll 0.
- * shortcut: mirrors `.hero { min-height: 85dvh }` with centred content; update if the hero layout changes.
+ * Vertical position of the hero centre relative to the viewport height at scroll 0:
+ * half of the hero's `min-height: 85dvh`, since its content is centred.
  */
 const HERO_CENTER_Y = 0.425;
 
@@ -444,8 +444,7 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
    */
   @HostListener('window:scroll')
   onScroll(): void {
-    // shortcut: couples to the selectors in home.html and app-interface.html; update them if that layout changes.
-    // Looked up lazily and again whenever hot reload has rebuilt the tool's markup (stale elements measure 0).
+    // Hot reload rebuilds the markup, so detached elements are looked up again.
     if (!this.panel?.isConnected) {
       this.tool = document.querySelector('app-app-interface');
       this.panel = document.querySelector('app-app-interface .interface-container');
