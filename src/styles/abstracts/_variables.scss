@@ -105,20 +105,23 @@
   --lh-body: 1.7;
 
   // Typographic Scale (REM)
-  --fs-d1: 4rem; // 64px
-  --fs-d2: 3rem; // 48px
-  --fs-d3: 1.75rem; // 28px
+  --fs-d1: clamp(2.25rem, 1.5rem + 4vw, 4rem); // 36–64px
+  --fs-d2: clamp(2rem, 1.5rem + 2.5vw, 3rem); // 32–48px
+  --fs-d3: clamp(1.375rem, 1.2rem + 1vw, 1.75rem); // 22–28px
 
   --fs-h1: 1.5rem; // 24px
   --fs-h2: 1.125rem; // 18px
 
-  --fs-xl: 9rem; // 144px
-  --fs-lg: 3rem; // 48px
-  --fs-md: 1.75rem; // 28px
+  --fs-xl: clamp(3rem, 0.5rem + 13vw, 9rem); // 48–144px
+  --fs-lg: clamp(1.625rem, 1rem + 2.5vw, 3rem); // 26–48px
+  --fs-md: clamp(1.375rem, 1.2rem + 1vw, 1.75rem); // 22–28px
   --fs-sm: 1.125rem; // 18px
 
   --fs-body: 1rem; // 16px
   --fs-small: 0.875rem; // 14px
+  --fs-label: clamp(0.75rem, 0.6rem + 0.6vw, 0.875rem);
+  --fs-graph: 0.75rem;
+  --fs-graph-compact: 1.375rem;
   --fs-mono-readout: 1rem; // 16px
 
   // ==========================================

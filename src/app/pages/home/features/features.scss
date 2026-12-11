@@ -11,6 +11,19 @@
     rgba(0, 0, 0, 0) 100%
   );
   &__wrapper {
-    @include flexbox(row, space-evenly, center);
+    @include flexbox(row, space-evenly, center, var(--space-lg));
+
+    @include respond-to(lg) {
+      flex-wrap: wrap;
+    }
+
+    @include respond-to(sm) {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  @include respond-to(sm) {
+    padding-block: var(--space-2xl);
   }
 }

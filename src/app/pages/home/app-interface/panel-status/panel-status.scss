@@ -9,11 +9,16 @@
 
   &__item {
     @include flexbox(row, center, center, var(--space-sm));
+    flex-wrap: wrap;
+  }
+
+  @include respond-to(sm) {
+    align-items: center;
   }
 
   &__label {
     color: var(--text-inverse);
-    font-size: var(--fs-small);
+    font-size: var(--fs-label);
     text-transform: uppercase;
     letter-spacing: 1px;
   }
@@ -22,6 +27,10 @@
     @include hardware-recess(var(--radius-md));
     @include flexbox(row, center, center, var(--space-xs));
     padding: var(--space-sm) var(--space-md);
+
+    @include respond-to(xsm) {
+      padding-inline: var(--space-sm);
+    }
   }
 
   &__segment {
@@ -46,6 +55,11 @@
   &__readout {
     min-width: 4.5rem;
     margin-left: var(--space-md);
+
+    @include respond-to(xsm) {
+      min-width: 4rem;
+      margin-left: var(--space-sm);
+    }
 
     color: var(--neutral-100);
     font-family: var(--ff-mono);

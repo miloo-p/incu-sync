@@ -1,4 +1,5 @@
 <section class="interface-container">
+  <app-rotate-hint />
   <div class="interface-container__strip">
     <div class="interface-container__screw"></div>
     <div class="channel-toggle" [class.channel-toggle--linked]="eqService.earsLinked()">
@@ -24,7 +25,8 @@
           />
           <span class="ear-link__wire ear-link__wire--left"></span>
         </span>
-        Same for both ears
+        <span class="ear-link__text--long">Same for both ears</span>
+        <span class="ear-link__text--short" aria-hidden="true">Link</span>
       </label>
       <button
         type="button"

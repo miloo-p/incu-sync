@@ -6,11 +6,12 @@ import { Export } from '../../../core/services/export';
 import { ExportBtn } from '../../../shared/components/export-btn/export-btn';
 import { AdaptationKnob } from './adaptation-knob/adaptation-knob';
 import { PanelStatus } from './panel-status/panel-status';
+import { RotateHint } from './rotate-hint/rotate-hint';
 
 @Component({
   selector: 'app-app-interface',
   standalone: true,
-  imports: [AdaptationKnob, ExportBtn, PanelStatus],
+  imports: [AdaptationKnob, ExportBtn, PanelStatus, RotateHint],
   templateUrl: './app-interface.html',
   styleUrl: './app-interface.scss',
 })

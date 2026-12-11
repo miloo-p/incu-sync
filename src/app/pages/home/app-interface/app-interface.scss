@@ -20,8 +20,20 @@
 
   box-shadow: var(--shadow-recess);
 
+  @include respond-to(md) {
+    margin-inline: auto;
+  }
+
+  @include respond-to(xsm) {
+    padding: var(--space-sm);
+  }
+
   &__strip {
     @include flexbox(row, space-between, flex-start, var(--space-md));
+
+    @include respond-to(xsm) {
+      gap: var(--space-xs);
+    }
 
     &--bottom {
       align-items: flex-end;
@@ -32,6 +44,11 @@
     @include flexbox(row, space-between, center, var(--space-lg));
     flex: 1;
     flex-wrap: wrap;
+
+    @include respond-to(sm) {
+      flex-direction: column;
+      gap: var(--space-md);
+    }
   }
 
   &__screw {
@@ -67,6 +84,10 @@
 .channel-toggle {
   @include flexbox(row, center, flex-start, var(--space-lg));
 
+  @include respond-to(sm) {
+    gap: var(--space-sm);
+  }
+
   &__ear {
     @include flexbox(column, center, center, var(--space-sm));
     padding: 0;
@@ -74,10 +95,14 @@
     background: none;
 
     color: color-mix(in srgb, var(--text-inverse) 55%, transparent);
-    font-size: var(--fs-small);
+    font-size: var(--fs-label);
     text-transform: uppercase;
     letter-spacing: 1px;
     white-space: nowrap;
+
+    @include respond-to(xsm) {
+      letter-spacing: 0;
+    }
     cursor: pointer;
     transition: color 300ms ease;
 
@@ -209,7 +234,7 @@
   flex: 0 1 16rem;
 
   color: color-mix(in srgb, var(--text-inverse) 55%, transparent);
-  font-size: var(--fs-small);
+  font-size: var(--fs-label);
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -219,6 +244,20 @@
 
   .channel-toggle--linked & {
     color: var(--text-inverse);
+  }
+
+  &__text--short {
+    display: none;
+  }
+
+  @include respond-to(sm) {
+    &__text--long {
+      @include visually-hidden;
+    }
+
+    &__text--short {
+      display: inline;
+    }
   }
 
   &__bridge {
@@ -357,8 +396,12 @@
 
     .scale text {
       fill: rgba(255, 255, 255, 0.4);
-      font-size: 12px;
+      font-size: var(--fs-graph);
       user-select: none;
+
+      @include respond-to(sm) {
+        font-size: var(--fs-graph-compact);
+      }
     }
 
     .scale__unit {
@@ -437,14 +480,14 @@
     gap: 0.5rem;
 
     label {
-      font-size: 1rem;
+      font-size: var(--fs-body);
       color: var(--text-inverse);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
     input {
-      width: min(50px, 100%);
+      width: min(3.125rem, 100%);
       padding: 0.5rem 0;
       background: var(--tinted-gray-300);
       border: 1px solid var(--text-inverse);
@@ -452,7 +495,7 @@
       border-radius: 6px;
       text-align: center;
       font-family: monospace;
-      font-size: 1rem;
+      font-size: var(--fs-mono-readout);
       box-shadow: var(--shadow-recess);
 
       &::-webkit-outer-spin-button,
@@ -472,7 +515,7 @@
   .input-column__gain {
     color: color-mix(in srgb, var(--text-inverse) 55%, transparent);
     font-family: monospace;
-    font-size: var(--fs-small);
+    font-size: var(--fs-label);
   }
 }
 
@@ -480,8 +523,13 @@
   @include flexbox(column, center, center);
   padding-block: 3rem;
   &__wrapper {
-    @include flexbox(row, space-between, center);
+    @include flexbox(row, space-between, center, var(--space-lg));
     width: 100%;
+
+    @include respond-to(md) {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 
   &__headline {
@@ -540,6 +588,10 @@
 
   &__exportbtn {
     padding-block: 5rem 2rem;
+
+    @include respond-to(md) {
+      padding-block: var(--space-md);
+    }
   }
 
   &__warning {
