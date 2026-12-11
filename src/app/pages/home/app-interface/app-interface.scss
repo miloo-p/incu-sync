@@ -44,6 +44,7 @@
     @include flexbox(row, space-between, center, var(--space-lg));
     flex: 1;
     flex-wrap: wrap;
+    min-width: 0;
 
     @include respond-to(sm) {
       flex-direction: column;
