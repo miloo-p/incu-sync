@@ -239,6 +239,7 @@ class Particle3D {
   /**
    * Computes mathematical wave oscillation, non-linear progression easing,
    * the black hole infall, ambient floating offsets, and frame-by-frame interpolation.
+   * The grid is only computed once the transition has started, the cloud only until it has ended.
    *
    * @param scrollFactor - Progress of the cloud-to-grid transition from 0 to 1.
    * @param time - Continuous elapsed time counter governing trigonometric wave movements.
@@ -257,6 +258,63 @@ class Particle3D {
     rightDb: number[],
     leftDb: number[],
   ): void {
+    const ease = easeInOutCubic(
+      clamp01((scrollFactor - this.delay) / (1 - BUILD_STAGGER - BUILD_JITTER)),
+    );
+    const waveY = ease > 0 ? this.waveHeight(time, rightDb, leftDb) : 0;
+
+    let targetX = this.gridX;
+    let targetY = waveY;
+    let targetZ = this.gridZ;
+    this.life = 1;
+
+    if (ease < 1) {
+      this.fall(dt);
+
+      const flatten = Math.sqrt(this.radius / CLOUD_RADIUS);
+      const pushedRadius = this.radius + push * Math.sqrt(CLOUD_RADIUS / this.radius) * (1 - ease);
+      const cloudX = hole.x + Math.cos(this.angle) * pushedRadius;
+      const cloudY = hole.y + this.height * flatten;
+      const cloudZ = Math.sin(this.angle) * pushedRadius;
+
+      const floatX = Math.sin(this.seed + time * 0.4) * 60 * flatten;
+      const floatY = Math.cos(this.seed * 1.5 + time * 0.45) * 40 * flatten;
+      const floatZ = Math.sin(this.seed * 0.7 + time * 0.25) * 60 * flatten;
+
+      const startX = cloudX + floatX * (1 - ease);
+      const startY = cloudY + floatY * (1 - ease);
+      const startZ = cloudZ + floatZ * (1 - ease);
+
+      const cloudLife =
+        smoothstep(Math.min(1, Math.max(0, (this.radius - HOLE_RADIUS) / HOLE_FADE))) *
+        smoothstep(Math.min(1, Math.max(0, (CLOUD_RADIUS - this.radius) / HOLE_FADE)));
+      this.life = cloudLife + (1 - cloudLife) * ease;
+
+      targetX = startX + (this.gridX - startX) * ease;
+      targetY = startY + (waveY - startY) * ease;
+      targetZ = startZ + (this.gridZ - startZ) * ease;
+    }
+
+    const glide = this.snap ? 1 : this.inertia;
+    this.snap = false;
+    this.currentX += (targetX - this.currentX) * glide;
+    this.currentY += (targetY - this.currentY) * glide;
+    this.currentZ += (targetZ - this.currentZ) * glide;
+
+    this.x = this.currentX;
+    this.y = this.currentY;
+    this.z = this.currentZ;
+  }
+
+  /**
+   * Height of the grid at this particle: the ambient waves plus the audiogram curves of both ears.
+   *
+   * @param time - Continuous elapsed time counter governing trigonometric wave movements.
+   * @param rightDb - Right ear audiogram values in dB HL.
+   * @param leftDb - Left ear audiogram values in dB HL.
+   * @returns Vertical world coordinate of the particle within the finished grid.
+   */
+  private waveHeight(time: number, rightDb: number[], leftDb: number[]): number {
     const rightLeftPost = rightDb[this.freqIndex];
     const rightRightPost = rightDb[this.freqIndex + 1];
     const rightHere = rightLeftPost + (rightRightPost - rightLeftPost) * this.freqFrac;
@@ -271,45 +329,7 @@ class Particle3D {
     const wave1 = Math.sin(this.gridX * 0.005 + time * 0.2) * 6;
     const wave2 = Math.cos(this.gridZ * 0.005 + time * 0.5) * 2;
     const wave3 = Math.sin((this.gridX - this.gridZ) * 0.015 + time * 1.4) * 8;
-    const waveY = wave1 + wave2 + wave3 + curveY;
-
-    const ease = easeInOutCubic(
-      clamp01((scrollFactor - this.delay) / (1 - BUILD_STAGGER - BUILD_JITTER)),
-    );
-    if (ease < 1) this.fall(dt);
-
-    const flatten = Math.sqrt(this.radius / CLOUD_RADIUS);
-    const pushedRadius = this.radius + push * Math.sqrt(CLOUD_RADIUS / this.radius) * (1 - ease);
-    const cloudX = hole.x + Math.cos(this.angle) * pushedRadius;
-    const cloudY = hole.y + this.height * flatten;
-    const cloudZ = Math.sin(this.angle) * pushedRadius;
-
-    const floatX = Math.sin(this.seed + time * 0.4) * 60 * flatten;
-    const floatY = Math.cos(this.seed * 1.5 + time * 0.45) * 40 * flatten;
-    const floatZ = Math.sin(this.seed * 0.7 + time * 0.25) * 60 * flatten;
-
-    const startX = cloudX + floatX * (1 - ease);
-    const startY = cloudY + floatY * (1 - ease);
-    const startZ = cloudZ + floatZ * (1 - ease);
-
-    const cloudLife =
-      smoothstep(Math.min(1, Math.max(0, (this.radius - HOLE_RADIUS) / HOLE_FADE))) *
-      smoothstep(Math.min(1, Math.max(0, (CLOUD_RADIUS - this.radius) / HOLE_FADE)));
-    this.life = cloudLife + (1 - cloudLife) * ease;
-
-    const targetX = startX + (this.gridX - startX) * ease;
-    const targetY = startY + (waveY - startY) * ease;
-    const targetZ = startZ + (this.gridZ - startZ) * ease;
-
-    const glide = this.snap ? 1 : this.inertia;
-    this.snap = false;
-    this.currentX += (targetX - this.currentX) * glide;
-    this.currentY += (targetY - this.currentY) * glide;
-    this.currentZ += (targetZ - this.currentZ) * glide;
-
-    this.x = this.currentX;
-    this.y = this.currentY;
-    this.z = this.currentZ;
+    return wave1 + wave2 + wave3 + curveY;
   }
 
   /**
@@ -338,7 +358,7 @@ class Particle3D {
 
 /**
  * High-performance standalone component managing a 3D perspective projection particle canvas.
- * Implements camera projection, responsive grid scaling, and scroll-driven opacity transitions.
+ * Implements camera projection and scroll-driven opacity transitions; on small screens the canvas is hidden and idle.
  */
 @Component({
   selector: 'app-particle-canvas',
@@ -392,6 +412,9 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
   /** Whether the canvas has been cleared after fading out, so idle frames can skip all work. */
   private cleared = false;
 
+  /** Whether the canvas is shown; the stylesheet hides it on small screens. */
+  private visible = false;
+
   /** Timestamp of the previous animation frame in ms, or 0 before the first frame. */
   private lastTime = 0;
 
@@ -416,7 +439,6 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
     this.ctx = canvas.getContext('2d')!;
     this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     this.resizeCanvas();
-    this.initParticles();
     this.startLoop();
   }
 
@@ -428,13 +450,16 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Resets rendering buffer dimensions to correspond directly to client viewport size.
+   * Resets rendering buffer dimensions to correspond directly to client viewport size
+   * and builds the grid the first time the canvas is shown.
    */
   @HostListener('window:resize')
   resizeCanvas(): void {
     const canvas = this.canvasRef.nativeElement;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
+    this.visible = canvas.offsetWidth > 0;
+    if (this.visible && !this.particles.length) this.initParticles();
     this.onScroll();
   }
 
@@ -461,24 +486,16 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
     };
   }
 
-  /**
-   * Constructs particle objects into an array, applying viewport density adjustments
-   * when rendering under limited mobile display dimensions.
-   */
+  /** Constructs the particle objects of the grid, row by row. */
   private initParticles(): void {
     this.particles = [];
-    const isMobile = window.innerWidth < 768;
 
-    const currentCols = isMobile ? Math.floor(this.cols / 2) : this.cols;
-    const currentRows = isMobile ? Math.floor(this.rows / 2) : this.rows;
-    const currentSpacing = isMobile ? this.spacing * 1.5 : this.spacing;
-
-    for (let z = 0; z < currentRows; z++) {
-      const normZ = z / (currentRows - 1);
-      for (let x = 0; x < currentCols; x++) {
-        const gridX = (x - currentCols / 2) * currentSpacing;
-        const normX = x / (currentCols - 1);
-        const gridZ = z * currentSpacing;
+    for (let z = 0; z < this.rows; z++) {
+      const normZ = z / (this.rows - 1);
+      for (let x = 0; x < this.cols; x++) {
+        const gridX = (x - this.cols / 2) * this.spacing;
+        const normX = x / (this.cols - 1);
+        const gridZ = z * this.spacing;
         this.particles.push(new Particle3D(gridX, gridZ, normX, normZ));
       }
     }
@@ -486,13 +503,13 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
 
   /**
    * Recursive animation routine driving coordinate mutation and rendering.
-   * While fully faded out, the canvas is cleared once and all further work is skipped.
+   * While hidden or fully faded out, the canvas is cleared once and all further work is skipped.
    */
   private startLoop = (now = 0): void => {
     const dt = this.lastTime ? Math.min((now - this.lastTime) / 1000, MAX_FRAME_STEP) : 0;
     this.lastTime = now;
 
-    if (this.fadeOpacity > 0) {
+    if (this.visible && this.fadeOpacity > 0) {
       if (!this.reducedMotion) this.time += 0.004;
       this.update(this.reducedMotion ? 0 : dt);
       this.draw();

@@ -1,3 +1,5 @@
+@use '../../../../styles/abstracts/mixins' as *;
+
 .particle-layer {
   position: fixed;
   top: 0;
@@ -7,4 +9,8 @@
   z-index: -1; // Schiebt den Canvas ganz nach hinten
   pointer-events: none; // Klicks scheinen auf die drunterliegenden Buttons/Fader durch
   background: transparent; // Wichtig, falls du dem Home-Container eine eigene Farbe gibst
+
+  @include respond-to(md) {
+    display: none;
+  }
 }
