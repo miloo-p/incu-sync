@@ -5,13 +5,14 @@ import { EqCalc } from '../../../core/services/eq-calc';
 import { Export } from '../../../core/services/export';
 import { ExportBtn } from '../../../shared/components/export-btn/export-btn';
 import { AdaptationKnob } from './adaptation-knob/adaptation-knob';
+import { ChannelToggle } from './channel-toggle/channel-toggle';
 import { PanelStatus } from './panel-status/panel-status';
 import { RotateHint } from './rotate-hint/rotate-hint';
 
 @Component({
   selector: 'app-app-interface',
   standalone: true,
-  imports: [AdaptationKnob, ExportBtn, PanelStatus, RotateHint],
+  imports: [AdaptationKnob, ChannelToggle, ExportBtn, PanelStatus, RotateHint],
   templateUrl: './app-interface.html',
   styleUrl: './app-interface.scss',
 })
@@ -100,27 +101,6 @@ export class AppInterface {
     if (value > this.maxDb) value = this.maxDb;
 
     this.eqService.updateValue(index, value);
-  }
-
-  /**
-   * Selects one ear for editing. While both ears are linked, pressing one of them unlinks them,
-   * so the pressed key is the only one left active.
-   *
-   * @param channel - The ear whose key was pressed.
-   */
-  selectEar(channel: 'right' | 'left'): void {
-    if (this.eqService.earsLinked()) this.eqService.setEarsLinked(false);
-    this.eqService.setChannel(channel);
-  }
-
-  /**
-   * Links or unlinks both ears when the switch is flipped.
-   *
-   * @param event - The change event of the switch.
-   */
-  onEarLinkChange(event: Event): void {
-    const switchElement = event.target as HTMLInputElement;
-    this.eqService.setEarsLinked(switchElement.checked);
   }
 
   startDrag(event: MouseEvent, index: number) {

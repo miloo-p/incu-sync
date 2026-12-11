@@ -1,0 +1,31 @@
+<div class="channel-toggle" role="group" aria-label="Ear">
+  <span
+    class="channel-toggle__line"
+    [class.channel-toggle__line--on]="choice() === 'both'"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="channel-toggle__lamp channel-toggle__lamp--right"
+    [class.channel-toggle__lamp--on]="choice() !== 'left'"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="channel-toggle__lamp channel-toggle__lamp--left"
+    [class.channel-toggle__lamp--on]="choice() !== 'right'"
+    aria-hidden="true"
+  ></span>
+  @for (option of options; track option.choice) {
+    <button
+      type="button"
+      class="channel-toggle__option"
+      [attr.aria-pressed]="choice() === option.choice"
+      [disabled]="option.choice === 'both' && !eqService.canLinkEars()"
+      (click)="select(option.choice)"
+    >
+      <span
+        >{{ option.name }}<span class="channel-toggle__suffix">{{ option.suffix }}</span></span
+      >
+      <span class="channel-toggle__key" aria-hidden="true"></span>
+    </button>
+  }
+</div>

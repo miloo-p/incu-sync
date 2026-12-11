@@ -2,42 +2,7 @@
   <app-rotate-hint />
   <div class="interface-container__strip">
     <div class="interface-container__screw"></div>
-    <div class="channel-toggle" [class.channel-toggle--linked]="eqService.earsLinked()">
-      <button
-        type="button"
-        class="channel-toggle__ear channel-toggle__ear--right"
-        [class.active]="eqService.earsLinked() || eqService.activeChannel() === 'right'"
-        (click)="selectEar('right')"
-      >
-        <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">O</span></span>
-        Right ear
-      </button>
-      <label class="ear-link">
-        <span class="ear-link__bridge">
-          <span class="ear-link__wire ear-link__wire--right"></span>
-          <input
-            type="checkbox"
-            role="switch"
-            class="ear-link__switch"
-            [checked]="eqService.earsLinked()"
-            [disabled]="!eqService.canLinkEars()"
-            (change)="onEarLinkChange($event)"
-          />
-          <span class="ear-link__wire ear-link__wire--left"></span>
-        </span>
-        <span class="ear-link__text--long">Same for both ears</span>
-        <span class="ear-link__text--short" aria-hidden="true">Link</span>
-      </label>
-      <button
-        type="button"
-        class="channel-toggle__ear channel-toggle__ear--left"
-        [class.active]="eqService.earsLinked() || eqService.activeChannel() === 'left'"
-        (click)="selectEar('left')"
-      >
-        <span class="channel-toggle__key"><span class="channel-toggle__symbol" aria-hidden="true">X</span></span>
-        Left ear
-      </button>
-    </div>
+    <app-channel-toggle />
     <div class="interface-container__screw"></div>
   </div>
   <div class="manual-input-grid">

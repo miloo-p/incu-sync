@@ -1,0 +1,179 @@
+@use '../../../../../styles/abstracts/mixins' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.channel-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 7rem));
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  row-gap: var(--space-sm);
+
+  &__line {
+    position: relative;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    height: 2px;
+    margin-inline: calc(100% / 6);
+
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--text-inverse) 22%, transparent);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      opacity: 0;
+      transition: opacity 300ms ease-out;
+    }
+
+    &::before {
+      left: 0;
+      background: var(--clr-ear-right);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--clr-ear-right) 50%, transparent);
+    }
+
+    &::after {
+      right: 0;
+      background: var(--clr-ear-left);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--clr-ear-left) 50%, transparent);
+    }
+
+    &--on::before,
+    &--on::after {
+      opacity: 1;
+    }
+  }
+
+  &__lamp {
+    --led: var(--clr-ear-right);
+
+    position: relative;
+    grid-row: 1;
+    width: 0.875rem;
+    height: 0.875rem;
+
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.45), transparent 35%),
+      repeating-conic-gradient(rgba(255, 255, 255, 0.08) 0 20deg, transparent 20deg 40deg),
+      radial-gradient(circle, color-mix(in srgb, var(--led) 30%, var(--neutral-800)), var(--neutral-900) 85%);
+    box-shadow:
+      0 0 0 2px var(--neutral-200),
+      0 0 0 3px var(--neutral-500),
+      0 2px 4px 3px rgba(0, 0, 0, 0.25);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 35%),
+        repeating-conic-gradient(rgba(255, 255, 255, 0.18) 0 20deg, transparent 20deg 40deg),
+        radial-gradient(
+          circle,
+          color-mix(in srgb, var(--led) 35%, white),
+          var(--led) 60%,
+          color-mix(in srgb, var(--led) 60%, black)
+        );
+      box-shadow: 0 0 12px 4px color-mix(in srgb, var(--led) 55%, transparent);
+      opacity: 0;
+      transition: opacity 300ms ease-out;
+    }
+
+    &--right {
+      grid-column: 1;
+    }
+
+    &--left {
+      --led: var(--clr-ear-left);
+      grid-column: 3;
+    }
+
+    &--on::after {
+      opacity: 1;
+    }
+  }
+
+  &__option {
+    @include flexbox(column, center, center, var(--space-sm));
+    grid-row: 2;
+    padding: 0;
+    border: 0;
+    background: none;
+
+    color: color-mix(in srgb, var(--text-inverse) 55%, transparent);
+    font-size: var(--fs-label);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 300ms ease;
+
+    @include respond-to(xsm) {
+      letter-spacing: 0;
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--text-inverse);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__suffix {
+    @include respond-to(sm) {
+      @include visually-hidden;
+    }
+  }
+
+  &__key {
+    width: 2.25rem;
+    height: 1.875rem;
+
+    border-radius: var(--radius-sm);
+    background: linear-gradient(var(--neutral-700), var(--neutral-900) 70%);
+    box-shadow:
+      inset 0 1px 0 var(--surface-border-highlight),
+      0 2px 0 var(--tinted-gray-900),
+      0 3px 5px rgba(0, 0, 0, 0.35);
+    transition:
+      transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &__option:hover:not(:disabled) &__key {
+    background: linear-gradient(var(--neutral-600), var(--neutral-900) 70%);
+  }
+
+  &__option:active:not(:disabled) &__key,
+  &__option[aria-pressed='true'] &__key {
+    transform: translateY(2px);
+    background: linear-gradient(var(--neutral-800), var(--neutral-900) 70%);
+    box-shadow:
+      inset 0 1px 0 var(--surface-border-subtle),
+      0 0 0 var(--tinted-gray-900),
+      0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  &__option:focus-visible &__key {
+    outline: 2px solid var(--led-active);
+    outline-offset: 3px;
+  }
+}

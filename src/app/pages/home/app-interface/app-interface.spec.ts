@@ -21,25 +21,6 @@ describe('AppInterface', () => {
     expect(component).toBeTruthy();
   });
 
-  it('shows both ear keys active while the ears are linked and unlinks when one is pressed', async () => {
-    // Vorbereiten
-    const service = TestBed.inject(EqCalc);
-    const keys = (): HTMLElement[] => [...fixture.nativeElement.querySelectorAll('.channel-toggle__ear')];
-    service.setEarsLinked(true);
-    await fixture.whenStable();
-    const linked = keys().map((key) => key.classList.contains('active'));
-
-    // Ausführen
-    keys()[1].click();
-    await fixture.whenStable();
-
-    // Prüfen
-    expect(linked).toEqual([true, true]);
-    expect(service.earsLinked()).toBe(false);
-    expect(service.activeChannel()).toBe('left');
-    expect(keys().map((key) => key.classList.contains('active'))).toEqual([false, true]);
-  });
-
   it('accepts thresholds down to -10 dB HL and clamps lower ones', () => {
     // Vorbereiten
     const service = TestBed.inject(EqCalc);
