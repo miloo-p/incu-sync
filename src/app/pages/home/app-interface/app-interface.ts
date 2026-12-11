@@ -23,6 +23,12 @@ export class AppInterface {
   private readonly paddingX = 50;
   private readonly paddingY = 40;
 
+  /** Best threshold an audiogram shows, in dB HL: better than average hearing. */
+  protected readonly minDb = -10;
+
+  /** Worst threshold an audiogram shows, in dB HL. */
+  protected readonly maxDb = 120;
+
   draggingIndex: number | null = null;
 
   /** Points per octave the EQ curve is sampled at; enough to show the rounded Q shape between the bands. */
@@ -59,7 +65,7 @@ export class AppInterface {
 
   getYPosition(dbValue: number): number {
     const usableHeight = this.svgHeight - this.paddingY * 2;
-    const percentage = dbValue / 120;
+    const percentage = (dbValue - this.minDb) / (this.maxDb - this.minDb);
     return this.paddingY + percentage * usableHeight;
   }
 
@@ -89,8 +95,8 @@ export class AppInterface {
     let value = parseInt(inputElement.value, 10);
 
     if (isNaN(value)) value = 0;
-    if (value < 0) value = 0;
-    if (value > 120) value = 120;
+    if (value < this.minDb) value = this.minDb;
+    if (value > this.maxDb) value = this.maxDb;
 
     this.eqService.updateValue(index, value);
   }
@@ -135,8 +141,8 @@ export class AppInterface {
     const usableHeight = this.svgHeight - this.paddingY * 2;
     const dbPercentage = (viewBoxY - this.paddingY) / usableHeight;
 
-    let dbValue = Math.round(dbPercentage * 120);
-    dbValue = Math.max(0, Math.min(120, dbValue));
+    let dbValue = Math.round(this.minDb + dbPercentage * (this.maxDb - this.minDb));
+    dbValue = Math.max(this.minDb, Math.min(this.maxDb, dbValue));
 
     this.eqService.updateValue(this.draggingIndex, dbValue);
   }

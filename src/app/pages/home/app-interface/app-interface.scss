@@ -335,7 +335,7 @@
     background-image:
       linear-gradient(to right, $grid-color 1px, transparent 1px),
       linear-gradient(to bottom, $grid-color 1px, transparent 1px);
-    background-size: calc(100% / 6) calc(100% / 12);
+    background-size: calc(100% / 6) calc(100% / 13);
   }
 
   &::after {

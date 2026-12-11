@@ -40,6 +40,21 @@ describe('AppInterface', () => {
     expect(keys().map((key) => key.classList.contains('active'))).toEqual([false, true]);
   });
 
+  it('accepts thresholds down to -10 dB HL and clamps lower ones', () => {
+    // Vorbereiten
+    const service = TestBed.inject(EqCalc);
+    const inputs: HTMLInputElement[] = [...fixture.nativeElement.querySelectorAll('.manual-input-grid input')];
+
+    // Ausführen
+    inputs[0].value = '-5';
+    inputs[0].dispatchEvent(new Event('input'));
+    inputs[1].value = '-25';
+    inputs[1].dispatchEvent(new Event('input'));
+
+    // Prüfen
+    expect(service.rightEarDb().slice(0, 2)).toEqual([-5, -10]);
+  });
+
   it('shows the gain of every band below its input', async () => {
     // Vorbereiten
     const service = TestBed.inject(EqCalc);

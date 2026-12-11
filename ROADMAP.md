@@ -29,7 +29,8 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 
 - [x] Implementierung des Frequenz-Grids basierend auf Standard-Audiometrie:
   - Oktav-/Terzbänder: `125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 4 kHz, 8 kHz` (optional erweiterbar auf 1.5, 3, 6 kHz).
-- [ ] Kanalgetrennte Eingabe (Stereo: Linkes Ohr / Rechtes Ohr) im Bereich von `-10 dB HL bis 120 dB HL`.
+- [x] Kanalgetrennte Eingabe (Stereo: Linkes Ohr / Rechtes Ohr) im Bereich von `-10 dB HL bis 120 dB HL`.
+  > Negative Werte ändern den Export nicht (POGO-Anhebung bleibt 0), sie erlauben nur das exakte Abschreiben des Audiogramms.
 - [ ] Angular `ReactiveFormsModule` mit strikter Typisierung und Validierung.
 
 ### 1.3 Core Math Engine (`EqCalculatorService`)
