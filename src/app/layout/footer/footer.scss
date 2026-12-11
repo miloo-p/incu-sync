@@ -1,0 +1,42 @@
+@use '../../../styles/abstracts/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.footer {
+  @include global_content_wrapper();
+  @include flexbox(column, center, center, var(--space-md));
+  margin: 0 auto;
+  padding-block: var(--space-xl);
+
+  border-top: 1px solid var(--surface-border-subtle);
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+
+  &__disclaimer {
+    margin: 0;
+    text-align: center;
+  }
+
+  &__bar {
+    @include flexbox(row, space-between, center, var(--space-md));
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  &__nav {
+    @include flexbox(row, center, center, var(--space-lg));
+  }
+
+  &__link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 200ms ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-primary);
+    }
+  }
+}
