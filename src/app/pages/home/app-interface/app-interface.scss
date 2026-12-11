@@ -1,5 +1,18 @@
 @use '../../../../styles/abstracts/mixins' as *;
+@use 'sass:list';
 @use 'sass:math';
+
+$ambient-light: ();
+@each $ear in (right, left) {
+  @for $band from 0 through 6 {
+    $ambient-light: list.append(
+      $ambient-light,
+      ($band - 3) * 2rem 0 5rem
+        color-mix(in srgb, var(--clr-ear-#{$ear}) calc(var(--light-#{$ear}-#{$band}) * 40%), transparent),
+      $separator: comma
+    );
+  }
+}
 
 .interface-container {
   position: relative;
@@ -22,6 +35,10 @@
 
   @include too-narrow-for-wave {
     margin-inline: auto;
+    box-shadow:
+      $ambient-light,
+      var(--shadow-recess);
+    transition: box-shadow 600ms ease-out;
   }
 
   @include respond-to(xsm) {

@@ -59,6 +59,25 @@ export class AppInterface {
     };
   });
 
+  /**
+   * Brightness of the ambient light behind the panel for each ear and band, as CSS custom properties:
+   * from 0 at normal hearing to 1 at the worst threshold, so larger losses glow brighter.
+   * Only the ear being edited lights up, or both while they are linked.
+   */
+  protected readonly ambientLight = computed(() => {
+    const light: Record<string, number> = {};
+    const linked = this.eqService.earsLinked();
+    const active = this.eqService.activeChannel();
+    const shine = (ear: 'right' | 'left', thresholds: number[]) =>
+      thresholds.forEach((db, band) => {
+        const lit = linked || active === ear;
+        light[`--light-${ear}-${band}`] = lit ? Math.min(1, Math.max(0, db / this.maxDb)) : 0;
+      });
+    shine('right', this.eqService.rightEarDb());
+    shine('left', this.eqService.leftEarDb());
+    return light;
+  });
+
   getXPosition(index: number): number {
     const usableWidth = this.svgWidth - this.paddingX * 2;
     const step = usableWidth / (this.eqService.frequencies.length - 1);

@@ -50,4 +50,34 @@ describe('AppInterface', () => {
     );
     expect(gains).toEqual(['0', '0', '0', '0', '+27.5', '0', '0']);
   });
+
+  it('lights only the edited ear behind the panel, brighter with larger losses', async () => {
+    // Vorbereiten
+    const service = TestBed.inject(EqCalc);
+    const panel: HTMLElement = fixture.nativeElement.querySelector('.interface-container');
+
+    // Ausführen
+    service.updateValue(6, 60);
+    await fixture.whenStable();
+
+    // Prüfen
+    const light = ['--light-right-0', '--light-right-6', '--light-left-6'].map((name) =>
+      panel.style.getPropertyValue(name),
+    );
+    expect(light).toEqual(['0', '0.5', '0']);
+  });
+
+  it('lights both ears while they are linked', async () => {
+    // Vorbereiten
+    const service = TestBed.inject(EqCalc);
+    const panel: HTMLElement = fixture.nativeElement.querySelector('.interface-container');
+    service.updateValue(6, 60);
+
+    // Ausführen
+    service.setEarsLinked(true);
+    await fixture.whenStable();
+
+    // Prüfen
+    expect(panel.style.getPropertyValue('--light-left-6')).toBe('0.5');
+  });
 });
