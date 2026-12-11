@@ -22,10 +22,7 @@
       [disabled]="option.choice === 'both' && !eqService.canLinkEars()"
       (click)="select(option.choice)"
     >
-      <span
-        >{{ option.name }}<span class="channel-toggle__suffix">{{ option.suffix }}</span></span
-      >
-      <span class="channel-toggle__key" aria-hidden="true"></span>
+      {{ option.name }}<span class="channel-toggle__suffix">{{ option.suffix }}</span>
     </button>
   }
 </div>
