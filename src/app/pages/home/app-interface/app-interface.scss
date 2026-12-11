@@ -65,7 +65,7 @@
 
 // 1. Toggle Buttons
 .channel-toggle {
-  @include flexbox(row, center, flex-start, var(--space-sm));
+  @include flexbox(row, center, flex-start, var(--space-lg));
 
   &__ear {
     @include flexbox(column, center, center, var(--space-sm));
@@ -206,7 +206,7 @@
 
 .ear-link {
   @include flexbox(column, center, center, var(--space-sm));
-  flex: 0 1 12rem;
+  flex: 0 1 16rem;
 
   color: color-mix(in srgb, var(--text-inverse) 55%, transparent);
   font-size: var(--fs-small);
