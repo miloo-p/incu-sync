@@ -20,7 +20,7 @@
 
   box-shadow: var(--shadow-recess);
 
-  @include respond-to(md) {
+  @include too-narrow-for-wave {
     margin-inline: auto;
   }
 
