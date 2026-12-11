@@ -2,6 +2,11 @@
   <div class="adaptation-knob__dial">
     @for (detent of detents; track detent.level; let i = $index) {
       <span
+        class="adaptation-knob__tick"
+        [style.--angle]="detent.angle + 'deg'"
+        aria-hidden="true"
+      ></span>
+      <span
         class="adaptation-knob__mark"
         [class.adaptation-knob__mark--active]="i === index()"
         [style.--angle]="detent.angle + 'deg'"

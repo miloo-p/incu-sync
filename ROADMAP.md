@@ -131,7 +131,7 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 
 ### 1.8 Eingewöhnungsstufe
 
-- [x] > **Edit:** Drehknopf „Adaptation %“ mit den Stufen 20 / 40 / 60 / 80 / 100 % (`AdaptationKnob`, `EqCalc.acclimatization`). Skaliert die POGO-Anhebung; Pre-Amp, HIGH-GAIN-LED, Bandwerte, EQ-Kurve und Export folgen automatisch.
+- [x] > **Edit:** Drehknopf „Adaptation %“ mit den Stufen 20 / 40 / 60 / 80 / 100 % (`AdaptationKnob`, `EqCalc.acclimatization`). Skaliert die POGO-Anhebung; Pre-Amp, „Start quiet“-LED, Bandwerte, EQ-Kurve und Export folgen automatisch.
   - Grund: Beim Praxistest wirkte 100 % POGO zu grell. Akustiker starten neue Hörgeräte ebenfalls unter dem Zielwert und steigern über Wochen.
   - Bedienung: ziehen (hoch/rechts = mehr), Klick = nächste Stufe, Klick auf eine Zahl springt dorthin, Pfeiltasten/Home/End per Tastatur.
   - Standard bleibt 100 %, damit bestehende Exporte gleich bleiben.

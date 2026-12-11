@@ -69,6 +69,9 @@
   --surface-panel: var(--tinted-gray-800);
   --surface-panel-elevated: var(--tinted-gray-700);
   --surface-recess: var(--neutral-900);
+  --surface-meter: #f1e2b0;
+  --surface-meter-glow: #fff6d6;
+  --surface-meter-edge: #d9c58c;
 
   // --- Borders & Highlights ---
   --surface-border-subtle: rgba(240, 247, 242, 0.06);
@@ -86,6 +89,7 @@
   --text-secondary: var(--tinted-gray-300);
   --text-muted: var(--tinted-gray-400);
   --text-inverse: var(--tinted-gray-900);
+  --text-meter: #2b2412;
 
   // --- Inactive / Dead State ---
   --state-disabled: var(--neutral-500);
@@ -122,6 +126,8 @@
   --fs-label: clamp(0.75rem, 0.6rem + 0.6vw, 0.875rem);
   --fs-graph: 0.75rem;
   --fs-graph-compact: 1.375rem;
+  --fs-meter: 0.5rem;
+  --fs-meter-readout: 0.8125rem;
   --fs-mono-readout: 1rem; // 16px
 
   // ==========================================

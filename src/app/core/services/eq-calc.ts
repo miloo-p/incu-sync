@@ -11,7 +11,7 @@ const OCTAVE_Q = 1.41;
  * From this POGO gain on (= 40 dB HL), the config carries a volume warning.
  * Our own choice; there is no standard value.
  */
-const VOLUME_WARNING_GAIN_DB = 20;
+export const VOLUME_WARNING_GAIN_DB = 20;
 
 /**
  * Selectable acclimatization levels: the share of the full POGO gain that is used.

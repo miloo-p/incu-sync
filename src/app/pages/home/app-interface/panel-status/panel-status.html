@@ -1,32 +1,53 @@
 <div class="panel-status">
-  <div class="panel-status__item">
-    <span class="panel-status__label">Pre-amp</span>
-    <div
-      class="panel-status__meter"
-      role="meter"
-      aria-label="Pre-amp"
-      [attr.aria-valuenow]="preAmp()"
-      [attr.aria-valuemin]="lowestPreAmp"
-      aria-valuemax="0"
-      [attr.aria-valuetext]="preAmp() + ' dB'"
-    >
-      @for (segment of segments; track segment) {
-        <span
-          class="panel-status__segment"
-          [class.panel-status__segment--on]="segment < litSegments()"
-        ></span>
+  <div
+    class="panel-status__meter"
+    role="meter"
+    aria-label="Pre-amp"
+    [attr.aria-valuenow]="preAmp()"
+    [attr.aria-valuemin]="lowestPreAmp"
+    aria-valuemax="0"
+    [attr.aria-valuetext]="preAmp() + ' dB' + (eqService.needsVolumeWarning() ? ', start quiet' : '')"
+  >
+    <svg class="panel-status__face" viewBox="0 0 200 120" aria-hidden="true">
+      <path class="panel-status__arc" d="M 22.22 72.22 A 110 110 0 0 1 177.78 72.22" />
+      <path
+        class="panel-status__zone"
+        d="M 22.22 72.22 A 110 110 0 0 1 177.78 72.22"
+        pathLength="100"
+        [attr.stroke-dasharray]="100 - startQuietShare + ' 100'"
+        [attr.stroke-dashoffset]="-startQuietShare"
+      />
+      @for (mark of scale; track mark.db) {
+        <g [attr.transform]="'rotate(' + mark.angle + ' 100 150)'">
+          <line class="panel-status__tick" x1="100" y1="40" x2="100" y2="32" />
+          <text
+            class="panel-status__scale"
+            x="100"
+            y="23"
+            [attr.transform]="'rotate(' + -mark.angle + ' 100 23)'"
+          >
+            {{ mark.db }}
+          </text>
+        </g>
       }
-      <span class="panel-status__readout">{{ preAmp() }} dB</span>
-    </div>
+      <circle
+        class="panel-status__led"
+        [class.panel-status__led--on]="eqService.needsVolumeWarning()"
+        cx="128"
+        cy="11"
+        r="3.5"
+      />
+      <text class="panel-status__lamp-label" x="135" y="11">START QUIET</text>
+      <text class="panel-status__readout" x="12" y="110">{{ preAmp() }} dB</text>
+      <line
+        class="panel-status__needle"
+        [style.--angle]="needleAngle() + 'deg'"
+        x1="100"
+        y1="150"
+        x2="100"
+        y2="34"
+      />
+    </svg>
   </div>
-
-  <div class="panel-status__item">
-    <span
-      class="panel-status__led"
-      [class.panel-status__led--on]="eqService.needsVolumeWarning()"
-      role="img"
-      [attr.aria-label]="eqService.needsVolumeWarning() ? 'High gain: on' : 'High gain: off'"
-    ></span>
-    <span class="panel-status__label">High gain</span>
-  </div>
+  <span class="panel-status__label">Pre-amp</span>
 </div>

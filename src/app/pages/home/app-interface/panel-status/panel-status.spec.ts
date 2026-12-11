@@ -17,7 +17,7 @@ describe('PanelStatus', () => {
     await fixture.whenStable();
   });
 
-  it('shows the pre-amp and lights the high gain LED from 20 dB gain on', async () => {
+  it('shows the pre-amp and lights the start quiet lamp from 20 dB gain on', async () => {
     // Vorbereiten
     const element: HTMLElement = fixture.nativeElement;
     const ledBefore = element.querySelector('.panel-status__led--on');
@@ -34,20 +34,23 @@ describe('PanelStatus', () => {
     expect(element.querySelector('.panel-status__led--on')).not.toBeNull();
   });
 
-  it('lights the meter in proportion to the lowest possible pre-amp', async () => {
+  it('swings the needle in proportion to the lowest possible pre-amp', async () => {
     // Vorbereiten
     const element: HTMLElement = fixture.nativeElement;
-    const lit = () => element.querySelectorAll('.panel-status__segment--on').length;
+    const angle = () =>
+      parseFloat(
+        element.querySelector<SVGElement>('.panel-status__needle')?.style.getPropertyValue('--angle') ?? '',
+      );
 
     // Ausführen
     service.updateValue(3, 40);
     await fixture.whenStable();
-    const atMinus21 = lit();
+    const atMinus21 = angle();
     service.updateValue(6, 120);
     await fixture.whenStable();
 
     // Prüfen
-    expect(atMinus21).toBe(7);
-    expect(lit()).toBe(10);
+    expect(atMinus21).toBeCloseTo(15.97, 1);
+    expect(angle()).toBe(45);
   });
 });
