@@ -214,15 +214,35 @@
 
     input {
       width: min(3.125rem, 100%);
-      padding: 0.5rem 0;
-      background: var(--tinted-gray-300);
-      border: 1px solid var(--text-inverse);
-      color: var(--text-inverse);
-      border-radius: 6px;
+      padding: 0.5rem 0 0.625rem;
+
+      border: 0.125rem solid var(--neutral-900);
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(var(--text-meter), var(--text-meter)) center bottom 0.375rem / 55% 1px no-repeat,
+        linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 45%),
+        radial-gradient(
+          ellipse at 50% 120%,
+          var(--surface-meter-glow),
+          var(--surface-meter) 70%,
+          var(--surface-meter-edge)
+        );
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+      color: var(--text-meter);
+      caret-color: var(--text-meter);
       text-align: center;
-      font-family: monospace;
+      font-family: var(--ff-mono);
       font-size: var(--fs-mono-readout);
-      box-shadow: var(--shadow-recess);
+      cursor: text;
+      transition:
+        box-shadow 200ms ease-out,
+        filter 200ms ease-out;
+
+      &:hover {
+        filter: brightness(1.05);
+      }
 
       &::-webkit-outer-spin-button,
       &::-webkit-inner-spin-button {
@@ -233,7 +253,12 @@
 
       &:focus {
         outline: none;
-        box-shadow: 0 0 5px var(--feedback-success);
+        background:
+          linear-gradient(var(--text-meter), var(--text-meter)) center bottom 0.375rem / 55% 1px no-repeat,
+          radial-gradient(ellipse at 50% 120%, var(--neutral-100), var(--surface-meter-glow) 70%);
+        box-shadow:
+          inset 0 1px 3px rgba(0, 0, 0, 0.25),
+          0 0 12px 2px var(--surface-meter-edge);
       }
     }
   }
