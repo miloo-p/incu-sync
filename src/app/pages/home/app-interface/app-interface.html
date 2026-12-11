@@ -29,10 +29,14 @@
   </div>
 
   <div class="graph-wrapper">
-    <svg viewBox="0 0 700 400" class="audiogram-svg">
+    <svg
+      viewBox="0 0 700 400"
+      class="audiogram-svg"
+      [class.audiogram-svg--left]="eqService.activeChannel() === 'left'"
+    >
       <g class="scale">
         @for (freq of eqService.frequencies; track freq; let i = $index) {
-          <text [attr.x]="getXPosition(i)" y="25" text-anchor="middle">
+          <text [attr.x]="getXPosition(i)" y="18" text-anchor="middle">
             {{ freq < 1000 ? freq + ' Hz' : freq / 1000 + ' kHz' }}
           </text>
         }
@@ -46,7 +50,12 @@
         </text>
       </g>
 
-      <g class="eq-curve" [class.eq-curve--left]="eqService.activeChannel() === 'left'">
+      <g class="graticule" aria-hidden="true">
+        <line class="graticule__axis" x1="50" [attr.y1]="getYPosition(0)" x2="650" [attr.y2]="getYPosition(0)" />
+        <line class="graticule__ticks" x1="50" [attr.y1]="getYPosition(0)" x2="650" [attr.y2]="getYPosition(0)" />
+      </g>
+
+      <g class="eq-curve">
         <path class="eq-curve__area" [attr.d]="eqCurve().area" />
         <polyline class="eq-curve__line" [attr.points]="eqCurve().line" />
       </g>
@@ -73,7 +82,7 @@
                 : eqService.leftEarDb()[i]
             )
           "
-          r="8"
+          r="6"
           class="drag-handle"
           (mousedown)="startDrag($event, i)"
         />

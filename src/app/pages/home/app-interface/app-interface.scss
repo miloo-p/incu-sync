@@ -85,17 +85,26 @@
 .graph-wrapper {
   position: relative;
   width: 100%;
-  background: var(--tinted-gray-500);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: var(--shadow-recess);
+  overflow: hidden;
+
+  border: 0.375rem solid var(--neutral-900);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    var(--tinted-gray-500),
+    var(--tinted-gray-600) 85%
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.55),
+    0 0 0 1px var(--tinted-gray-900),
+    0 4px 8px rgba(0, 0, 0, 0.35);
 
   &::before {
     content: '';
     position: absolute;
     inset: 10% 7.143%;
 
-    $grid-color: rgba(255, 255, 255, 0.12);
+    $grid-color: rgba(255, 255, 255, 0.14);
     border: 1px solid $grid-color;
     background-image:
       linear-gradient(to right, $grid-color 1px, transparent 1px),
@@ -107,21 +116,27 @@
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: inherit;
     pointer-events: none;
 
-    background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.25), transparent 70%);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), transparent 40%);
     box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
   }
 
   .audiogram-svg {
+    --ear: var(--clr-ear-right);
+
     position: relative;
     width: 100%;
     height: auto;
     display: block;
 
+    &--left {
+      --ear: var(--clr-ear-left);
+    }
+
     .scale text {
-      fill: rgba(255, 255, 255, 0.4);
+      fill: rgba(255, 255, 255, 0.6);
+      font-family: var(--ff-mono);
       font-size: var(--fs-graph);
       user-select: none;
 
@@ -131,22 +146,43 @@
     }
 
     .scale__unit {
-      fill: rgba(255, 255, 255, 0.7);
+      fill: rgba(255, 255, 255, 0.8);
+
+      @include respond-to(sm) {
+        transform: translateY(8px);
+      }
+    }
+
+    .graticule__axis,
+    .graticule__ticks {
+      stroke: rgba(255, 255, 255, 0.35);
+    }
+
+    .graticule__axis {
+      stroke-width: 1.5;
+    }
+
+    .graticule__ticks {
+      stroke-width: 6;
+      stroke-dasharray: 1 19;
+    }
+
+    .line-right,
+    .line-left {
+      fill: none;
+      stroke-width: 3;
+      transition: opacity 0.3s ease;
     }
 
     .line-right {
-      fill: none;
-      stroke: #ff4757;
-      stroke-width: 3;
-      transition: opacity 0.3s ease;
+      stroke: var(--clr-ear-right);
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--clr-ear-right) 70%, transparent));
     }
 
     .line-left {
-      fill: none;
-      stroke: #1e90ff;
-      stroke-width: 3;
+      stroke: var(--clr-ear-left);
       stroke-dasharray: 8 4;
-      transition: opacity 0.3s ease;
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--clr-ear-left) 70%, transparent));
     }
 
     .faded {
@@ -154,12 +190,6 @@
     }
 
     .eq-curve {
-      --ear: var(--clr-ear-right);
-
-      &--left {
-        --ear: var(--clr-ear-left);
-      }
-
       &__area {
         fill: color-mix(in srgb, var(--ear) 15%, transparent);
       }
@@ -172,23 +202,25 @@
     }
 
     .drag-handle {
-      fill: white;
-      stroke: var(--tinted-gray-300);
+      fill: color-mix(in srgb, var(--ear) 35%, white);
+      stroke: var(--ear);
       stroke-width: 3;
+      filter: drop-shadow(0 0 4px var(--ear));
       cursor: grab;
-      transition: transform 0.1s ease;
+      transition:
+        transform 0.1s ease,
+        filter 0.2s ease;
 
       transform-origin: center;
       transform-box: fill-box;
 
       &:hover {
-        transform: scale(1.2);
-        stroke: var(--feedback-success);
+        transform: scale(1.25);
+        filter: drop-shadow(0 0 4px var(--ear)) drop-shadow(0 0 8px var(--ear));
       }
 
       &:active {
         cursor: grabbing;
-        box-shadow: 0 0 5px var(--feedback-success);
       }
     }
   }
