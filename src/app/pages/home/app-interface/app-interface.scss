@@ -245,20 +245,12 @@
     }
 
     &--right::after {
-      background: linear-gradient(
-        to right,
-        var(--clr-ear-right) 70%,
-        color-mix(in srgb, var(--clr-ear-right) 50%, var(--primary-700))
-      );
+      background: var(--clr-ear-right);
       box-shadow: 0 0 6px color-mix(in srgb, var(--clr-ear-right) 50%, transparent);
     }
 
     &--left::after {
-      background: linear-gradient(
-        to right,
-        color-mix(in srgb, var(--clr-ear-left) 50%, var(--primary-700)),
-        var(--clr-ear-left) 30%
-      );
+      background: var(--clr-ear-left);
       box-shadow: 0 0 6px color-mix(in srgb, var(--clr-ear-left) 50%, transparent);
     }
 
@@ -295,16 +287,20 @@
       background: white;
       box-shadow: var(--shadow-fader-cap);
       transform: translateY(-50%);
-      transition: transform 0.2s ease;
+      transition:
+        transform 0.2s ease,
+        background-color 300ms ease-out,
+        box-shadow 300ms ease-out;
     }
 
     &:checked {
-      background: var(--primary-700);
-      box-shadow:
-        var(--shadow-recess),
-        0 0 8px var(--primary-700);
+      background: var(--neutral-800);
 
       &::before {
+        background: var(--neutral-100);
+        box-shadow:
+          0 0 3px var(--neutral-100),
+          0 0 8px rgba(255, 255, 255, 0.45);
         transform: translate(1rem, -50%);
       }
     }
