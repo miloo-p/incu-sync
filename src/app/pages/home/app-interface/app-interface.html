@@ -46,6 +46,7 @@
           type="number"
           min="0"
           max="120"
+          [attr.aria-label]="'Threshold at ' + freq + ' Hz in dB HL'"
           [value]="
             eqService.activeChannel() === 'right'
               ? eqService.rightEarDb()[i]
@@ -65,7 +66,7 @@
       <g class="scale">
         @for (freq of eqService.frequencies; track freq; let i = $index) {
           <text [attr.x]="getXPosition(i)" y="25" text-anchor="middle">
-            {{ freq < 1000 ? freq : freq / 1000 + 'k' }}
+            {{ freq < 1000 ? freq + ' Hz' : freq / 1000 + ' kHz' }}
           </text>
         }
         @for (db of [0, 20, 40, 60, 80, 100, 120]; track db) {
@@ -73,6 +74,9 @@
             {{ db }}
           </text>
         }
+        <text x="50" y="378" text-anchor="middle" dominant-baseline="middle" class="scale__unit">
+          dB HL
+        </text>
       </g>
 
       <g class="eq-curve" [class.eq-curve--left]="eqService.activeChannel() === 'left'">

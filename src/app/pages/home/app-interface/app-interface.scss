@@ -361,6 +361,10 @@
       user-select: none;
     }
 
+    .scale__unit {
+      fill: rgba(255, 255, 255, 0.7);
+    }
+
     .line-right {
       fill: none;
       stroke: #ff4757;
@@ -422,9 +426,9 @@
 }
 
 .manual-input-grid {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 35px;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
 
   .input-column {
     display: flex;
@@ -440,8 +444,8 @@
     }
 
     input {
-      width: 50px;
-      padding: 0.5rem;
+      width: min(50px, 100%);
+      padding: 0.5rem 0;
       background: var(--tinted-gray-300);
       border: 1px solid var(--text-inverse);
       color: var(--text-inverse);
