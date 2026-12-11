@@ -144,3 +144,9 @@
     @content;
   }
 }
+
+@mixin too-narrow-for-wave {
+  @media (max-width: $breakpoint-wave) {
+    @content;
+  }
+}

@@ -358,7 +358,7 @@ class Particle3D {
 
 /**
  * High-performance standalone component managing a 3D perspective projection particle canvas.
- * Implements camera projection and scroll-driven opacity transitions; on small screens the canvas is hidden and idle.
+ * Implements camera projection and scroll-driven opacity transitions; where the device panel leaves no room beside it, the canvas is hidden and idle.
  */
 @Component({
   selector: 'app-particle-canvas',
@@ -412,7 +412,7 @@ export class ParticleCanvas implements AfterViewInit, OnDestroy {
   /** Whether the canvas has been cleared after fading out, so idle frames can skip all work. */
   private cleared = false;
 
-  /** Whether the canvas is shown; the stylesheet hides it on small screens. */
+  /** Whether the canvas is shown; the stylesheet hides it where the grid would end up behind the device panel. */
   private visible = false;
 
   /** Timestamp of the previous animation frame in ms, or 0 before the first frame. */

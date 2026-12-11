@@ -10,7 +10,7 @@
   pointer-events: none; // Klicks scheinen auf die drunterliegenden Buttons/Fader durch
   background: transparent; // Wichtig, falls du dem Home-Container eine eigene Farbe gibst
 
-  @include respond-to(md) {
+  @include too-narrow-for-wave {
     display: none;
   }
 }
