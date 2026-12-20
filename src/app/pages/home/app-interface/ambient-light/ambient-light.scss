@@ -1,0 +1,69 @@
+@use '../../../../../styles/abstracts/mixins' as *;
+
+:host {
+  --bands: 7;
+  --reach: 10rem;
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  isolation: isolate;
+  pointer-events: none;
+
+  @include too-narrow-for-wave {
+    display: block;
+  }
+}
+
+.ambient-light__ear {
+  --ear: var(--clr-ear-right);
+
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: blur(1.5rem);
+  mix-blend-mode: screen;
+  transition: opacity 600ms ease-out;
+  animation: ambient-light-sway 8s ease-in-out infinite alternate;
+
+  &--left {
+    --ear: var(--clr-ear-left);
+    animation-direction: alternate-reverse;
+  }
+
+  &--lit {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.ambient-light__beam {
+  position: absolute;
+  top: 50%;
+  left: calc((var(--band) + 0.5) / var(--bands) * 100%);
+  width: calc(100% / var(--bands) * (1 + var(--strength) * 3));
+  height: calc(100% + var(--strength) * 2 * var(--reach));
+
+  border-radius: 50%;
+  background: var(--ear);
+  opacity: var(--strength);
+  transform: translate(-50%, -50%);
+  transition:
+    width 600ms ease-out,
+    height 600ms ease-out,
+    opacity 600ms ease-out;
+}
+
+@keyframes ambient-light-sway {
+  from {
+    transform: translateX(-1rem);
+  }
+
+  to {
+    transform: translateX(1rem);
+  }
+}

@@ -1,104 +1,107 @@
-<section class="interface-container" [style]="ambientLight()">
-  <app-rotate-hint />
-  <div class="interface-container__strip">
-    <div class="interface-container__screw"></div>
-    <app-channel-toggle />
-    <div class="interface-container__screw"></div>
-  </div>
-  <div class="manual-input-grid">
-    @for (freq of eqService.frequencies; track freq; let i = $index) {
-      <div class="input-column">
-        <label>{{ freq < 1000 ? freq : freq / 1000 + 'k' }}</label>
-        <input
-          type="number"
-          [attr.min]="minDb"
-          [attr.max]="maxDb"
-          [attr.aria-label]="'Threshold at ' + freq + ' Hz in dB HL'"
-          [value]="
-            eqService.activeChannel() === 'right'
-              ? eqService.rightEarDb()[i]
-              : eqService.leftEarDb()[i]
-          "
-          (input)="onInputChange(i, $event)"
-        />
-        <span class="input-column__gain">{{
-          formatGain(eqService.activeEarTargets()[i].gain)
-        }}</span>
-      </div>
-    }
-  </div>
-
-  <div class="graph-wrapper">
-    <svg
-      viewBox="0 0 700 400"
-      class="audiogram-svg"
-      [class.audiogram-svg--left]="eqService.activeChannel() === 'left'"
-    >
-      <g class="scale">
-        @for (freq of eqService.frequencies; track freq; let i = $index) {
-          <text [attr.x]="getXPosition(i)" y="18" text-anchor="middle">
-            {{ freq < 1000 ? freq + ' Hz' : freq / 1000 + ' kHz' }}
-          </text>
-        }
-        @for (db of [-10, 0, 20, 40, 60, 80, 100, 120]; track db) {
-          <text x="40" [attr.y]="getYPosition(db)" text-anchor="end" dominant-baseline="middle">
-            {{ db }}
-          </text>
-        }
-        <text x="50" y="378" text-anchor="middle" dominant-baseline="middle" class="scale__unit">
-          dB HL
-        </text>
-      </g>
-
-      <g class="graticule" aria-hidden="true">
-        <line class="graticule__axis" x1="50" [attr.y1]="getYPosition(0)" x2="650" [attr.y2]="getYPosition(0)" />
-        <line class="graticule__ticks" x1="50" [attr.y1]="getYPosition(0)" x2="650" [attr.y2]="getYPosition(0)" />
-      </g>
-
-      <g class="eq-curve">
-        <path class="eq-curve__area" [attr.d]="eqCurve().area" />
-        <polyline class="eq-curve__line" [attr.points]="eqCurve().line" />
-      </g>
-
-      <polyline
-        [attr.points]="getPolylinePoints(eqService.leftEarDb())"
-        class="line-left"
-        [class.faded]="!eqService.earsLinked() && eqService.activeChannel() === 'right'"
-      />
-
-      <polyline
-        [attr.points]="getPolylinePoints(eqService.rightEarDb())"
-        class="line-right"
-        [class.faded]="!eqService.earsLinked() && eqService.activeChannel() === 'left'"
-      />
-
+<div class="interface-stage">
+  <app-ambient-light />
+  <section class="interface-container">
+    <app-rotate-hint />
+    <div class="interface-container__strip">
+      <div class="interface-container__screw"></div>
+      <app-channel-toggle />
+      <div class="interface-container__screw"></div>
+    </div>
+    <div class="manual-input-grid">
       @for (freq of eqService.frequencies; track freq; let i = $index) {
-        <circle
-          [attr.cx]="getXPosition(i)"
-          [attr.cy]="
-            getYPosition(
+        <div class="input-column">
+          <label>{{ freq < 1000 ? freq : freq / 1000 + 'k' }}</label>
+          <input
+            type="number"
+            [attr.min]="minDb"
+            [attr.max]="maxDb"
+            [attr.aria-label]="'Threshold at ' + freq + ' Hz in dB HL'"
+            [value]="
               eqService.activeChannel() === 'right'
                 ? eqService.rightEarDb()[i]
                 : eqService.leftEarDb()[i]
-            )
-          "
-          r="6"
-          class="drag-handle"
-          (mousedown)="startDrag($event, i)"
-        />
+            "
+            (input)="onInputChange(i, $event)"
+          />
+          <span class="input-column__gain">{{
+            formatGain(eqService.activeEarTargets()[i].gain)
+          }}</span>
+        </div>
       }
-    </svg>
-  </div>
-
-  <div class="interface-container__strip interface-container__strip--bottom">
-    <div class="interface-container__screw"></div>
-    <div class="interface-container__controls">
-      <app-adaptation-knob />
-      <app-panel-status />
     </div>
-    <div class="interface-container__screw"></div>
-  </div>
-</section>
+
+    <div class="graph-wrapper">
+      <svg
+        viewBox="0 0 700 400"
+        class="audiogram-svg"
+        [class.audiogram-svg--left]="eqService.activeChannel() === 'left'"
+      >
+        <g class="scale">
+          @for (freq of eqService.frequencies; track freq; let i = $index) {
+            <text [attr.x]="getXPosition(i)" y="18" text-anchor="middle">
+              {{ freq < 1000 ? freq + ' Hz' : freq / 1000 + ' kHz' }}
+            </text>
+          }
+          @for (db of [-10, 0, 20, 40, 60, 80, 100, 120]; track db) {
+            <text x="40" [attr.y]="getYPosition(db)" text-anchor="end" dominant-baseline="middle">
+              {{ db }}
+            </text>
+          }
+          <text x="50" y="378" text-anchor="middle" dominant-baseline="middle" class="scale__unit">
+            dB HL
+          </text>
+        </g>
+
+        <g class="graticule" aria-hidden="true">
+          <line class="graticule__axis" x1="50" [attr.y1]="getYPosition(0)" x2="650" [attr.y2]="getYPosition(0)" />
+          <line class="graticule__ticks" x1="50" [attr.y1]="getYPosition(0)" x2="650" [attr.y2]="getYPosition(0)" />
+        </g>
+
+        <g class="eq-curve">
+          <path class="eq-curve__area" [attr.d]="eqCurve().area" />
+          <polyline class="eq-curve__line" [attr.points]="eqCurve().line" />
+        </g>
+
+        <polyline
+          [attr.points]="getPolylinePoints(eqService.leftEarDb())"
+          class="line-left"
+          [class.faded]="!eqService.earsLinked() && eqService.activeChannel() === 'right'"
+        />
+
+        <polyline
+          [attr.points]="getPolylinePoints(eqService.rightEarDb())"
+          class="line-right"
+          [class.faded]="!eqService.earsLinked() && eqService.activeChannel() === 'left'"
+        />
+
+        @for (freq of eqService.frequencies; track freq; let i = $index) {
+          <circle
+            [attr.cx]="getXPosition(i)"
+            [attr.cy]="
+              getYPosition(
+                eqService.activeChannel() === 'right'
+                  ? eqService.rightEarDb()[i]
+                  : eqService.leftEarDb()[i]
+              )
+            "
+            r="6"
+            class="drag-handle"
+            (mousedown)="startDrag($event, i)"
+          />
+        }
+      </svg>
+    </div>
+
+    <div class="interface-container__strip interface-container__strip--bottom">
+      <div class="interface-container__screw"></div>
+      <div class="interface-container__controls">
+        <app-adaptation-knob />
+        <app-panel-status />
+      </div>
+      <div class="interface-container__screw"></div>
+    </div>
+  </section>
+</div>
 <section class="export-container">
   <div class="export-container__wrapper">
     <div>

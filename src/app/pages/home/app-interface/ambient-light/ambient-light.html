@@ -1,0 +1,10 @@
+@for (ear of ears(); track ear.ear) {
+  <div
+    class="ambient-light__ear ambient-light__ear--{{ ear.ear }}"
+    [class.ambient-light__ear--lit]="ear.lit"
+  >
+    @for (strength of ear.bands; track $index) {
+      <span class="ambient-light__beam" [style.--band]="$index" [style.--strength]="strength"></span>
+    }
+  </div>
+}
