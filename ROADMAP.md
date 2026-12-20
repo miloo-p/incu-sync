@@ -136,6 +136,23 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
   - Bedienung: ziehen (hoch/rechts = mehr), Klick = nächste Stufe, Klick auf eine Zahl springt dorthin, Pfeiltasten/Home/End per Tastatur.
   - Standard bleibt 100 %, damit bestehende Exporte gleich bleiben.
 
+### 1.9 Zweisprachigkeit
+
+- [ ] > **Edit:** Seite auf Deutsch und Englisch. Die `#`-Hinweiszeile in der exportierten `config.txt` (bisher deutsch) folgt dann der gewählten Sprache.
+
+### 1.10 Anleitung nach dem Export
+
+- [x] > **Edit:** Section „From config.txt to your ears“ unter dem Export auf Home (`Tutorial` in `pages/tutorial/`). Fünf Karten als Ziehharmonika: eine ist offen, die anderen sind schmale Streifen mit senkrechter Beschriftung, darüber „1 of 5“.
+  1. Equalizer APO installieren (Link zu SourceForge).
+  2. Im Device Selector nur die Kopfhörer anhaken, dann neu starten.
+  3. `config.txt` laden: per Explorer in `C:\Program Files\EqualizerAPO\config\` ersetzen oder im Editor öffnen (Strg + O) und per „Speichern unter…“ ersetzen.
+  4. Im Analysepanel prüfen: Das Maximum liegt unter 0 dB.
+  5. Leise anfangen: Lautsprecher-Symbol in der Taskleiste.
+  - Echte Screenshots aus Equalizer APO 1.4.2 und Windows 11 mit Demowerten (`public/assets/images/setup-steps/`), ohne persönliche Daten.
+  - Nur grau und weiß: Die LED leuchtet bei der offenen Karte. Rot und Cyan bleiben den Ohren vorbehalten.
+  - Die Streifen sind Buttons mit `aria-expanded`, geschlossene Inhalte sind `inert`. Bei „Bewegung reduzieren“ klappen die Karten ohne Animation um.
+  - Offen: Die Screenshots sind deutsch (siehe 1.9). Ein Link „Not working? Read the FAQ“ kommt mit 1.7.
+
 ---
 
 ## Phase 2: Hardware Compensation & Advanced Hub

@@ -1,1 +1,153 @@
-<p>tutorial works!</p>
+<section class="tutorial" aria-labelledby="tutorial-headline">
+  <header class="tutorial__header">
+    <h2 id="tutorial-headline" class="tutorial__headline">From config.txt to your ears</h2>
+    <div class="tutorial__progress" aria-hidden="true">
+      <span>{{ openStep() + 1 }} of {{ steps.length }}</span>
+      <span class="tutorial__segments">
+        @for (title of steps; track title; let i = $index) {
+          <span class="tutorial__segment" [class.tutorial__segment--on]="i === openStep()"></span>
+        }
+      </span>
+    </div>
+  </header>
+
+  <ol class="tutorial__cards">
+    @for (title of steps; track title; let i = $index) {
+      <li class="tutorial__card" [class.tutorial__card--open]="i === openStep()">
+        <span class="tutorial__led" aria-hidden="true">
+          <span class="tutorial__lamp"></span>
+          <span class="tutorial__number">0{{ i + 1 }}</span>
+        </span>
+
+        <button
+          type="button"
+          class="tutorial__tab"
+          [attr.aria-expanded]="i === openStep()"
+          [attr.aria-controls]="'tutorial-step-' + i"
+          (click)="openStep.set(i)"
+        >
+          <span class="tutorial__tab-label">0{{ i + 1 }} · {{ title }}</span>
+        </button>
+
+        <div
+          class="tutorial__panel"
+          [id]="'tutorial-step-' + i"
+          [attr.inert]="i === openStep() ? null : ''"
+        >
+          <h3 class="tutorial__title">{{ title }}</h3>
+
+          @switch (i) {
+            @case (0) {
+              <img
+                class="tutorial__shot"
+                src="assets/images/setup-steps/01-installer.webp"
+                alt="Equalizer APO setup wizard, first page"
+                loading="lazy"
+              />
+              <p class="tutorial__text">
+                Download the installer from SourceForge and run it.
+                <a href="https://sourceforge.net/projects/equalizerapo/" target="_blank" rel="noopener">
+                  Get Equalizer APO
+                </a>
+              </p>
+            }
+            @case (1) {
+              <img
+                class="tutorial__shot"
+                src="assets/images/setup-steps/02-device-selector.webp"
+                alt="Device Selector with only the headphones ticked"
+                loading="lazy"
+              />
+              <p class="tutorial__text">
+                The Device Selector opens at the end of setup. Tick only your headphones, then
+                restart your PC.
+              </p>
+            }
+            @case (2) {
+              <div class="tutorial__ways" role="group" aria-label="How to load the file">
+                <button
+                  type="button"
+                  class="tutorial__way"
+                  [attr.aria-pressed]="way() === 'explorer'"
+                  (click)="way.set('explorer')"
+                >
+                  Explorer
+                </button>
+                <button
+                  type="button"
+                  class="tutorial__way"
+                  [attr.aria-pressed]="way() === 'editor'"
+                  (click)="way.set('editor')"
+                >
+                  Editor
+                </button>
+              </div>
+              @if (way() === 'explorer') {
+                <img
+                  class="tutorial__shot"
+                  src="assets/images/setup-steps/03-explorer-config.webp"
+                  alt="Equalizer APO config folder in File Explorer"
+                  loading="lazy"
+                />
+                <p class="tutorial__text">
+                  Copy it to <code class="tutorial__path">C:\Program Files\EqualizerAPO\config\</code>
+                  and replace the old file.
+                </p>
+              } @else {
+                <img
+                  class="tutorial__shot"
+                  src="assets/images/setup-steps/03-editor.webp"
+                  alt="Configuration Editor with the downloaded config.txt opened"
+                />
+                <p class="tutorial__text">
+                  In the Configuration Editor, click
+                  <img
+                    class="tutorial__icon"
+                    src="assets/images/setup-steps/03-editor-open-icon.png"
+                    alt="Open"
+                  />
+                  or press
+                  <span class="tutorial__hotkey"
+                    ><kbd class="tutorial__key">Ctrl</kbd> + <kbd class="tutorial__key">O</kbd></span
+                  >
+                  and pick your download. Then use File → Save as… to replace config.txt in the
+                  config folder.
+                </p>
+              }
+            }
+            @case (3) {
+              <img
+                class="tutorial__shot"
+                src="assets/images/setup-steps/04-analysis-panel.webp"
+                alt="Analysis panel showing a maximum of -1.0 dB"
+                loading="lazy"
+              />
+              <p class="tutorial__text">
+                In the Editor's analysis panel, start at config.txt. The maximum should stay below
+                0 dB.
+              </p>
+            }
+            @case (4) {
+              <img
+                class="tutorial__shot tutorial__shot--wide"
+                src="assets/images/setup-steps/05-volume.webp"
+                alt="Windows volume slider in Quick Settings"
+                loading="lazy"
+              />
+              <p class="tutorial__text">
+                Click the speaker icon
+                <img
+                  class="tutorial__icon"
+                  src="assets/images/setup-steps/05-speaker-icon.png"
+                  alt=""
+                />
+                in the taskbar and turn the volume down. Then raise it slowly. Too bright? Export
+                again with less adaptation.
+              </p>
+            }
+          }
+        </div>
+      </li>
+    }
+  </ol>
+</section>
