@@ -65,7 +65,7 @@
     overflow: clip;
 
     border: 1px solid var(--surface-border-subtle);
-    border-radius: calc(var(--radius-lg) * 2);
+    border-radius: var(--radius-sm);
     background: var(--surface-panel);
     transition:
       flex var(--fold-duration) ease,
@@ -161,9 +161,11 @@
     display: grid;
     grid-template:
       'ways ways' var(--led-row)
+      '. .' var(--space-md)
       'shot shot' minmax(0, 1fr)
+      '. .' var(--space-lg)
       'title text' auto / minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--space-md) var(--space-lg);
+    column-gap: var(--space-lg);
     padding: var(--led-top) var(--space-lg) var(--space-lg);
 
     opacity: 0;
@@ -213,13 +215,13 @@
 
   &__shot {
     grid-area: shot;
-    place-self: center;
+    place-self: start center;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
 
     border: 1px solid var(--surface-border-highlight);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-sm);
     box-shadow: var(--shadow-rack);
   }
 
@@ -298,10 +300,12 @@
     &__panel {
       grid-template:
         'ways' var(--led-row)
+        '.' var(--space-md)
         'shot' minmax(0, 1fr)
+        '.' var(--space-xl)
         'title' auto
+        '.' var(--space-xs)
         'text' auto / minmax(0, 1fr);
-      gap: var(--space-sm);
       padding: var(--led-top) var(--space-md) var(--space-md);
     }
 
