@@ -1,4 +1,5 @@
 import { Component, computed, HostListener, inject } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { combinedGainDb } from '../../../core/calculations/filter-curve';
 import { buildEqualizerConfiguration } from '../../../core/generators/equalizer-apo';
 import { EqCalc } from '../../../core/services/eq-calc';
@@ -10,6 +11,26 @@ import { ChannelToggle } from './channel-toggle/channel-toggle';
 import { PanelStatus } from './panel-status/panel-status';
 import { RotateHint } from './rotate-hint/rotate-hint';
 
+/** Made-up thresholds in dB HL for the example in the public demo; mild on purpose, so its boosts stay small. */
+const EXAMPLE_AUDIOGRAM = {
+  left: [10, 10, 15, 15, 20, 25, 25],
+  right: [10, 10, 10, 15, 15, 20, 20],
+};
+
+/**
+ * Builds the example file shown in the public demo with the same calculation as the real export.
+ * It uses its own `EqCalc` instead of the shared one, so the values entered on the page don't change it.
+ * Non-breaking spaces keep each `frequency gain` pair on one line when the text wraps.
+ *
+ * @returns The content of the example `config.txt`, for display only.
+ */
+function buildExampleConfig(): string {
+  const example = new EqCalc();
+  example.leftEarDb.set(EXAMPLE_AUDIOGRAM.left);
+  example.rightEarDb.set(EXAMPLE_AUDIOGRAM.right);
+  return buildEqualizerConfiguration(example.exportConfig()).replace(/(\d) (\d)/g, '$1\u00a0$2');
+}
+
 @Component({
   selector: 'app-app-interface',
   standalone: true,
@@ -20,6 +41,12 @@ import { RotateHint } from './rotate-hint/rotate-hint';
 export class AppInterface {
   eqService = inject(EqCalc);
   exportService = inject(Export);
+
+  /** False in the public demo; the export button is then off and a notice explains why. */
+  protected readonly exportEnabled = environment.exportEnabled;
+
+  /** Example of an exported file, shown in the public demo in place of the download. */
+  protected readonly exampleConfig = buildExampleConfig();
 
   private readonly svgWidth = 700;
   private readonly svgHeight = 400;

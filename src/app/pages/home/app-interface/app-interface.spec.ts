@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { environment } from '../../../../environments/environment';
 import { EqCalc } from '../../../core/services/eq-calc';
 import { AppInterface } from './app-interface';
 
@@ -49,5 +50,65 @@ describe('AppInterface', () => {
       (gain: HTMLElement) => gain.textContent?.trim(),
     );
     expect(gains).toEqual(['0', '0', '0', '0', '+27.5', '0', '0']);
+  });
+
+  it('allows the export and shows the volume warning in development', async () => {
+    // Vorbereiten
+    const element: HTMLElement = fixture.nativeElement;
+
+    // Ausführen
+    TestBed.inject(EqCalc).updateValue(4, 55);
+    await fixture.whenStable();
+
+    // Prüfen
+    expect(element.querySelector<HTMLButtonElement>('.btn-export')?.disabled).toBe(false);
+    expect(element.querySelector('.export-container__warning')).toBeTruthy();
+    expect(element.querySelector('.export-container__demo')).toBeNull();
+  });
+
+  describe('in the public demo', () => {
+    beforeEach(() => {
+      environment.exportEnabled = false;
+    });
+
+    afterEach(() => {
+      environment.exportEnabled = true;
+    });
+
+    it('keeps the export off despite entered values and explains why', async () => {
+      // Vorbereiten
+      const demo = TestBed.createComponent(AppInterface);
+      const element: HTMLElement = demo.nativeElement;
+
+      // Ausführen
+      TestBed.inject(EqCalc).updateValue(4, 55);
+      await demo.whenStable();
+
+      // Prüfen
+      expect(element.querySelector<HTMLButtonElement>('.btn-export')?.disabled).toBe(true);
+      expect(element.querySelector('details')?.open).toBe(false);
+      expect(element.querySelector('details')?.textContent).toContain('medical device');
+      expect(element.querySelector('.export-container__warning')).toBeNull();
+    });
+
+    it('shows the same example file whatever is entered', async () => {
+      // Vorbereiten
+      const demo = TestBed.createComponent(AppInterface);
+
+      // Ausführen
+      TestBed.inject(EqCalc).updateValue(4, 55);
+      await demo.whenStable();
+
+      // Prüfen
+      const text: string = demo.nativeElement.querySelector('pre').textContent;
+      const lines = text.replaceAll('\u00a0', ' ').trim().split('\n');
+      expect(lines).toEqual([
+        'Preamp: -14 dB',
+        'Channel: L',
+        'GraphicEQ: 125 0; 250 0; 500 2.5; 1000 7.5; 2000 10; 4000 12.5; 8000 12.5; 16000 0',
+        'Channel: R',
+        'GraphicEQ: 125 0; 250 0; 500 0; 1000 7.5; 2000 7.5; 4000 10; 8000 10; 16000 0',
+      ]);
+    });
   });
 });

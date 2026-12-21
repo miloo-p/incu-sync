@@ -153,6 +153,14 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
   - Die Streifen sind Buttons mit `aria-expanded`, geschlossene Inhalte sind `inert`. Bei „Bewegung reduzieren“ klappen die Karten ohne Animation um.
   - Offen: Die Screenshots sind deutsch (siehe 1.9). Ein Link „Not working? Read the FAQ“ kommt mit 1.7.
 
+### 1.11 Demo-Modus
+
+- [x] > **Edit:** In der öffentlichen Version auf GitHub Pages ist der Export aus. Unter dem Button steht zum Ausklappen, warum, und darunter eine Beispiel-`config.txt` aus erfundenen, milden Werten.
+  - Grund: Offen ist, ob IncuSync als Medizinprodukt gilt (Audiogramm und Anpassformel deuten auf den Ausgleich eines Hörverlusts). Bis das geklärt ist, gibt es keinen Download.
+  - Schalter `exportEnabled` in `src/environments/`: `false` für den Produktions-Build, `true` für `ng serve` und die Tests.
+  - Footer: „is not a medical device“ entfernt, weil das der offenen Frage widerspricht.
+  - Offen: Die Anleitung (1.10) und die Feature-Karte „Equalizer APO Export“ setzen den Download noch voraus.
+
 ---
 
 ## Phase 2: Hardware Compensation & Advanced Hub

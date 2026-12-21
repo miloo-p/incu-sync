@@ -110,15 +110,37 @@
     <div class="export-container__export">
       <app-export-btn
         class="export-container__exportbtn"
-        [disabled]="!eqService.hasHearingLoss()"
+        [disabled]="!exportEnabled || !eqService.hasHearingLoss()"
         (btnClick)="configDownload()"
       ></app-export-btn>
 
-      <p class="export-container__warning">
-        With strong boosts, you need to adjust your volume. Turn it down before you start, then
-        raise it slowly to a comfortable level. The pre-amp only prevents clipping, it doesn’t
-        control how loud it gets, so adjusting the volume is up to you.
-      </p>
+      @if (exportEnabled) {
+        <p class="export-container__warning">
+          With strong boosts, you need to adjust your volume. Turn it down before you start, then
+          raise it slowly to a comfortable level. The pre-amp only prevents clipping, it doesn’t
+          control how loud it gets, so adjusting the volume is up to you.
+        </p>
+      } @else {
+        <div class="export-container__demo">
+          <details class="export-container__reason">
+            <summary class="export-container__reason-toggle">
+              Why is the export switched off?
+            </summary>
+            <p class="export-container__reason-text">
+              IncuSync works with hearing test data. Under EU law, that could make it a medical
+              device, and this has to be clarified before anyone can download a config. Until then,
+              feel free to try everything else: enter values, switch between both ears and watch
+              the curve change.
+            </p>
+          </details>
+          <figure class="export-container__example">
+            <figcaption class="export-container__example-title">
+              Example config.txt with made-up values
+            </figcaption>
+            <pre class="export-container__example-file">{{ exampleConfig }}</pre>
+          </figure>
+        </div>
+      }
     </div>
   </div>
 </section>
