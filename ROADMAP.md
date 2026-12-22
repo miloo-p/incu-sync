@@ -186,6 +186,12 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
   - `--base-href` von `/incu-sync/` auf `/` ändern und den Deploy-Workflow anpassen.
   - Den Webserver so einstellen, dass Unterseiten wie `/imprint` auch direkt aufgerufen funktionieren.
 
+### 1.13 Danksagung
+
+- [x] > **Edit:** Section „Thank you, Equalizer APO“ als Abschluss von Home (`Thanks` in `pages/home/thanks/`): Dank an die Entwickler, Link zum Projekt und der Hinweis, dass IncuSync unabhängig ist.
+  - Aufgebaut wie der Export-Bereich, aber mit einfachem Link statt Button. Die leuchtende Überschrift ist dafür ein Mixin geworden (`glow-headline`), das beide nutzen.
+  - Der Name stammt von der Projektseite auf SourceForge.
+
 ---
 
 ## Phase 2: Hardware Compensation & Advanced Hub
