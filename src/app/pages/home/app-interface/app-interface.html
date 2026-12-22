@@ -114,6 +114,22 @@
         (btnClick)="configDownload()"
       ></app-export-btn>
 
+      <div role="status">
+        @if (eqService.reachesLossLimit()) {
+          <p class="export-container__limit">
+            IncuSync counts values above 60 dB HL as 60. An equalizer boosts quiet and loud sounds
+            alike, so a stronger boost would quickly get too loud. If it still sounds too quiet,
+            please don't make up for it with the volume. An audiologist can tell you what suits you
+            better.
+          </p>
+        }
+        @if (eqService.skips8k()) {
+          <p class="export-container__limit">
+            At 8 kHz, there is no boost at all from 70 dB HL on.
+          </p>
+        }
+      </div>
+
       @if (exportEnabled) {
         <p class="export-container__warning">
           With strong boosts, you need to adjust your volume. Turn it down before you start, then

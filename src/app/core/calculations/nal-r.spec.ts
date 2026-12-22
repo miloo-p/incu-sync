@@ -28,6 +28,26 @@ describe('calculateNalRGain', () => {
     expect(withoutLoss).toBe(0);
   });
 
+  it('boosts 8 kHz only below 70 dB HL', () => {
+    // Ausführen
+    const at69 = calculateNalRGain(8000, 69, 30);
+    const at70 = calculateNalRGain(8000, 70, 30);
+
+    // Prüfen
+    expect(at69).toBe(20);
+    expect(at70).toBe(0);
+  });
+
+  it('counts a loss above 60 dB HL as 60', () => {
+    // Ausführen
+    const at60 = calculateNalRGain(2000, 60, 10);
+    const at90 = calculateNalRGain(2000, 90, 10);
+
+    // Prüfen
+    expect(at60).toBeCloseTo(19.1);
+    expect(at90).toBe(at60);
+  });
+
   it('never returns a negative gain', () => {
     // Ausführen
     const result = calculateNalRGain(250, 10, 10);

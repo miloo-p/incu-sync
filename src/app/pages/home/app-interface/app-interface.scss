@@ -380,6 +380,14 @@
     }
   }
 
+  &__limit {
+    max-width: 600px;
+    margin-bottom: var(--space-md);
+
+    color: var(--text-primary);
+    font-size: var(--fs-small);
+  }
+
   &__warning {
     max-width: 600px;
     margin-top: var(--space-sm);

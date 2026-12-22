@@ -1,7 +1,7 @@
 import { computed, Injectable, signal, WritableSignal } from '@angular/core';
 import { ExportConfig, FilterConfig } from '../../models/interfaces';
 import { correctFilterGains } from '../calculations/filter-curve';
-import { calculateNalRGain } from '../calculations/nal-r';
+import { calculateNalRGain, MAX_LOSS_DB, NO_8K_BOOST_LOSS_DB } from '../calculations/nal-r';
 import { calculatePreAmp } from '../calculations/pre-amp';
 
 /** Q for filters one octave wide, matching the octave grid of `frequencies`. */
@@ -42,6 +42,17 @@ export class EqCalc {
   readonly hasHearingLoss = computed(() =>
     [...this.leftEarDb(), ...this.rightEarDb()].some((value) => value > 0),
   );
+
+  /** True as soon as one ear reaches the largest loss the formula counts. */
+  readonly reachesLossLimit = computed(() =>
+    [...this.leftEarDb(), ...this.rightEarDb()].some((value) => value >= MAX_LOSS_DB),
+  );
+
+  /** True if the loss at 8 kHz is so large in one ear that it isn't boosted there. */
+  readonly skips8k = computed(() => {
+    const index = this.frequencies.indexOf(8000);
+    return Math.max(this.leftEarDb()[index], this.rightEarDb()[index]) >= NO_8K_BOOST_LOSS_DB;
+  });
 
   /** Whether both ears share the same thresholds; every edit then goes to both. */
   readonly earsLinked = signal(false);
@@ -166,7 +177,8 @@ export class EqCalc {
    * @returns One octave-wide filter per frequency.
    */
   private toTargets(hearingLossDb: number[]): FilterConfig[] {
-    const lossAt = (frequency: number) => hearingLossDb[this.frequencies.indexOf(frequency)];
+    const lossAt = (frequency: number) =>
+      Math.min(MAX_LOSS_DB, hearingLossDb[this.frequencies.indexOf(frequency)]);
     const averageLossDb = (lossAt(500) + lossAt(1000) + lossAt(2000)) / 3;
 
     return this.frequencies.map((frequency, i) => ({

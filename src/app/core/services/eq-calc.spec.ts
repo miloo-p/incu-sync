@@ -81,6 +81,35 @@ describe('EqCalc', () => {
     expect(service.hasHearingLoss()).toBe(true);
   });
 
+  it('counts a loss above 60 dB HL as 60, also in the average', () => {
+    // Vorbereiten
+    service.rightEarDb.set([0, 0, 60, 0, 60, 60, 0]);
+    const at60 = service.activeEarTargets();
+
+    // Ausführen
+    service.rightEarDb.set([0, 0, 90, 0, 90, 90, 0]);
+
+    // Prüfen
+    expect(service.activeEarTargets()).toEqual(at60);
+  });
+
+  it('reports the 60 dB limit and a skipped 8 kHz band of either ear', () => {
+    // Vorbereiten
+    service.updateValue(5, 59);
+    const below = service.reachesLossLimit();
+    service.setChannel('left');
+
+    // Ausführen
+    service.updateValue(6, 69);
+    const at69 = [service.reachesLossLimit(), service.skips8k()];
+    service.updateValue(6, 70);
+
+    // Prüfen
+    expect(below).toBe(false);
+    expect(at69).toEqual([true, false]);
+    expect(service.skips8k()).toBe(true);
+  });
+
   it('warns about the volume from a gain of 15 dB on', () => {
     // Ausführen: 38 dB HL at 1 kHz → 14.7 dB
     service.updateValue(3, 38);

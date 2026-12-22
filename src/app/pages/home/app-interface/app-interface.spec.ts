@@ -66,6 +66,19 @@ describe('AppInterface', () => {
     expect(element.querySelector('.export-container__demo')).toBeNull();
   });
 
+  it('keeps the export on above 60 dB HL and says that it counts as 60', async () => {
+    // Vorbereiten
+    const element: HTMLElement = fixture.nativeElement;
+
+    // Ausführen
+    TestBed.inject(EqCalc).updateValue(5, 80);
+    await fixture.whenStable();
+
+    // Prüfen
+    expect(element.querySelector<HTMLButtonElement>('.btn-export')?.disabled).toBe(false);
+    expect(element.querySelector('[role="status"]')?.textContent).toContain('above 60 dB HL as 60');
+  });
+
   describe('in the public demo', () => {
     beforeEach(() => {
       environment.exportEnabled = false;

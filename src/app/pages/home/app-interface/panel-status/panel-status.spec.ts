@@ -46,7 +46,8 @@ describe('PanelStatus', () => {
     service.updateValue(3, 40);
     await fixture.whenStable();
     const atMinus17 = angle();
-    service.updateValue(6, 120);
+    service.updateValue(4, 60);
+    service.updateValue(5, 60);
     await fixture.whenStable();
 
     // Prüfen

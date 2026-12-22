@@ -41,6 +41,9 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
   >
   > - Obergrenze **20 dB** statt 30 dB, Lautstärke-Hinweis ab **15 dB** statt 20 dB.
   > - Eigene Regeln: 125 Hz und Frequenzen ohne Hörverlust werden nie angehoben. 8 kHz nutzt den Wert von 6 kHz ($-2$), weil NAL-R dort endet.
+  > - Grenzen: Werte über **60 dB HL** zählen als 60, ein Hinweis erklärt den Grund und rät zum Akustiker. Der Export bleibt an. 8 kHz wird ab 70 dB HL gar nicht angehoben.
+  >   - Warum keine Export-Sperre ab 70 dB HL (fachliche Empfehlung): Die Anhebung ist bei 80 dB HL höchstens so stark wie bei 60, eine Sperre würde die Datei nicht sicherer machen, sondern nur Leute ausschließen. So bekommt jeder die höchstmögliche Anpassung innerhalb der Grenzen.
+  >   - Was die Grenze nicht verhindert: dass jemand die Lautstärke zu weit aufdreht. Davor warnt der Hinweis.
 - [ ] **Digital Headroom Management:** Dynamische Pre-Amp-Kalkulation:
       $$\text{PreAmp} = -\max(\text{Gain}_{\text{left}}, \text{Gain}_{\text{right}}) - 1.0\text{ dB}$$
       Verhindert digitales Clipping bei Anhebungen vollständig.
