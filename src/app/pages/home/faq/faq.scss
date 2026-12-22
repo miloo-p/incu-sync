@@ -1,0 +1,88 @@
+@use '../../../../styles/abstracts/mixins' as *;
+
+.faq {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-block: var(--space-3xl);
+
+  &__header {
+    @include flexbox(row, space-between, flex-end, var(--space-md));
+    flex-wrap: wrap;
+    margin-bottom: var(--space-md);
+  }
+
+  &__headline {
+    margin: 0;
+    font-size: var(--fs-lg);
+  }
+
+  &__topics {
+    @include flexbox(row, flex-start, stretch, var(--space-sm));
+
+    @include respond-to(sm) {
+      width: 100%;
+    }
+  }
+
+  &__topic {
+    @include hardware-key;
+    min-height: 2.75rem;
+    padding-inline: var(--space-md);
+
+    @include respond-to(sm) {
+      flex: 1;
+      padding-inline: var(--space-xs);
+    }
+  }
+
+  &__list {
+    border: 1px solid var(--surface-border-highlight);
+    border-radius: var(--radius-sm);
+    background: var(--surface-panel);
+  }
+
+  &__entry + &__entry {
+    border-top: 1px solid var(--surface-border-highlight);
+  }
+
+  &__question {
+    @include disclosure-toggle;
+    padding: var(--space-md) var(--space-lg);
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    @include respond-to(sm) {
+      padding-inline: var(--space-md);
+    }
+  }
+
+  &__answer {
+    max-width: 48rem;
+    padding: 0 var(--space-lg) var(--space-lg);
+    color: var(--tinted-gray-200);
+
+    @include respond-to(sm) {
+      padding-inline: var(--space-md);
+    }
+  }
+
+  &__text {
+    margin: 0;
+    color: inherit;
+  }
+
+  &__steps {
+    @include flexbox(column, flex-start, stretch, var(--space-sm));
+    margin-top: var(--space-md);
+    padding-left: var(--space-xl);
+    overflow-wrap: anywhere;
+
+    li::marker {
+      color: var(--neutral-100);
+      font-family: var(--ff-mono);
+    }
+  }
+}

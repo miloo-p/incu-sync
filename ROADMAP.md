@@ -122,20 +122,18 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 - Die Datei endet mit `\n` (Konvention für Textdateien, nichts klebt beim Anhängen aneinander).
 - Gain-Formel POGO statt NAL-R: linear (passt zu statischen PK-Filtern), etabliert, und die NAL-R-Konstanten sind in den Quellen widersprüchlich.
   > **Edit:** Umgestellt auf NAL-R, die Konstanten sind geklärt (siehe 1.3).
-- IncuSync ist kein Medizinprodukt und ersetzt keine Hörgeräte-Anpassung; ein Hinweis dazu gehört in die App.
+- IncuSync ersetzt keine Hörgeräte-Anpassung; ein Hinweis dazu gehört in die App.
+  > **Edit:** Steht im Footer und in der FAQ. Ob IncuSync ein Medizinprodukt ist, ist offen (siehe 1.11).
 - Für den Kopfhörer-EQ zählt die Luftleitung im Audiogramm, nicht die Knochenleitung.
 
 ### 1.7 FAQ
 
-- [ ] > **Edit:** FAQ in der App (eigene Seite oder Abschnitt auf Home, noch offen). Die Fragen stammen aus dem Praxistest mit eigenem Audiogramm:
-  - **Welche Werte trage ich ein?** Die Kreise und Kreuze (O rechts, X links) auf der durchgezogenen Linie, also die Luftleitung. Nicht `>`/`<` (Knochenleitung, gestrichelt) und nicht das Zickzack-Zeichen (Vertäubung).
-  - **Wie lade ich die Datei in Equalizer APO?** In der `config.txt` per „Einbinden“ laden und alte Einträge (Pre-Amp, EQs) ausschalten. Nur geöffnet in einem Tab ist sie nicht aktiv. Im Analysepanel „Beginne bei: config.txt“ prüfen: Das Maximum sollte unter 0 dB liegen.
-  - **Warum klingt das so grell?** Die Höhen werden kräftig angehoben, vor allem 1,5–3 kHz, wo das Ohr am empfindlichsten ist. Das Gehirn ist nach Jahren mit Hörverlust einen dumpfen Klang gewohnt. Akustiker starten deshalb oft unterhalb des Formelwerts und steigern über Wochen.
-  - **Nimmt der Pre-Amp den Bass weg?** Nein. Er senkt alles gleich stark ab, die Höhen werden danach angehoben. Mit der Lautstärke ausgleichen, bis Sprache so laut ist wie vorher, aber nicht weiter.
-  - **Wie höre ich im Vergleich zu normal Hörenden?** Bei Hochtonverlust klingt ohne EQ alles basslastiger als für andere. POGO gleicht nur etwa die Hälfte aus, weil es in geschädigten Bereichen mit steigender Lautstärke schneller laut wird (Recruitment).
-  - **Ich mag viel Bass: Gewöhnung oder Geschmack?** Vermutlich beides. Auch normal Hörende bevorzugen meist etwas mehr Bass als neutral (Harman-Forschung). Bass nach Geschmack obendrauf legen und nach ein, zwei Wochen Eingewöhnung neu vergleichen.
-  - **Warum der Lautstärke-Hinweis?** Der Pre-Amp verhindert nur digitales Übersteuern, nicht zu hohe Lautstärke im Ohr.
-  - **Ersetzt das ein Hörgerät?** Nein, IncuSync ist kein Medizinprodukt (siehe Entscheidungen).
+- [x] > **Edit:** Section „Questions, answered“ unter der Anleitung auf Home (`Faq` in `pages/home/faq/`). Zwei Tasten schalten zwischen „General & Tech“ und „Troubleshooting“ um, die Fragen klappen einzeln auf.
+  - Alle Texte stehen als zwei Arrays in `faq-entries.ts`. Die Reihenfolge dort ist die Reihenfolge auf der Seite, `steps` ist optional und wird zur nummerierten Liste.
+  - Neu ist „Who is IncuSync not for?“ nach fachlichem Rat: Kinder, schwankender oder schnell wachsender Hörverlust, ungeklärter Unterschied zwischen den Ohren oder zwischen Luft- und Knochenleitung, starke Geräuschempfindlichkeit, Tinnitus, der mit der Lautstärke wächst.
+  - Equalizer APO braucht die Audioverbesserungen von Windows. Wer sie ausschaltet, hört keinen Unterschied (Quelle: Wiki von Equalizer APO).
+  - Weggelassen: der Vergleich mit normal Hörenden und die Frage nach dem Bass-Geschmack.
+  - Offen: Wenn der Export online wieder an ist, kommt „Not sure if this is for you?“ mit Link zur FAQ neben den Button.
 
 ### 1.8 Eingewöhnungsstufe
 
@@ -159,7 +157,7 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
   - Echte Screenshots aus Equalizer APO 1.4.2 und Windows 11 mit Demowerten (`public/assets/images/setup-steps/`), ohne persönliche Daten.
   - Nur grau und weiß: Die LED leuchtet bei der offenen Karte. Rot und Cyan bleiben den Ohren vorbehalten.
   - Die Streifen sind Buttons mit `aria-expanded`, geschlossene Inhalte sind `inert`. Bei „Bewegung reduzieren“ klappen die Karten ohne Animation um.
-  - Offen: Die Screenshots sind deutsch (siehe 1.9). Ein Link „Not working? Read the FAQ“ kommt mit 1.7.
+  - Offen: Die Screenshots sind deutsch (siehe 1.9). Der Link „Not working? Read the FAQ“ entfällt, die FAQ steht direkt darunter.
 
 ### 1.11 Demo-Modus
 

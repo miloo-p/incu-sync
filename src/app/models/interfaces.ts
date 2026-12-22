@@ -5,6 +5,14 @@ export interface FeatureItem {
   imagePath: string;
 }
 
+/** One question of the FAQ that folds out to show its answer. */
+export interface FaqEntry {
+  question: string;
+  answer: string;
+  /** Instructions shown as a numbered list below the answer. */
+  steps?: string[];
+}
+
 /**
  * One point of the EQ curve. The Equalizer APO export writes it as a `frequency gain` pair
  * in the `GraphicEQ:` line; `qFactor` is only needed when it is used as a peaking filter (A/B player).

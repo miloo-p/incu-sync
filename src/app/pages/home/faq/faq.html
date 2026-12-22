@@ -1,0 +1,41 @@
+<section class="faq" aria-labelledby="faq-headline">
+  <header class="faq__header">
+    <h2 id="faq-headline" class="faq__headline">Questions, answered</h2>
+    <div class="faq__topics" role="group" aria-label="Topic">
+      <button
+        type="button"
+        class="faq__topic"
+        [attr.aria-pressed]="topic() === 'general'"
+        (click)="topic.set('general')"
+      >
+        General &amp; Tech
+      </button>
+      <button
+        type="button"
+        class="faq__topic"
+        [attr.aria-pressed]="topic() === 'troubleshooting'"
+        (click)="topic.set('troubleshooting')"
+      >
+        Troubleshooting
+      </button>
+    </div>
+  </header>
+
+  <div class="faq__list">
+    @for (entry of entries(); track entry.question) {
+      <details class="faq__entry">
+        <summary class="faq__question">{{ entry.question }}</summary>
+        <div class="faq__answer">
+          <p class="faq__text">{{ entry.answer }}</p>
+          @if (entry.steps) {
+            <ol class="faq__steps">
+              @for (step of entry.steps; track step) {
+                <li>{{ step }}</li>
+              }
+            </ol>
+          }
+        </div>
+      </details>
+    }
+  </div>
+</section>

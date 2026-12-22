@@ -6,11 +6,12 @@ import { Thanks } from './thanks/thanks';
 import { ParticleCanvas } from './particle-canvas/particle-canvas';
 import { Features } from './features/features';
 import { Tutorial } from '../tutorial/tutorial';
+import { Faq } from './faq/faq';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [Hero, AppInterface, Tutorial, ShareStory, Thanks, ParticleCanvas, Features],
+  imports: [Hero, AppInterface, Tutorial, Faq, ShareStory, Thanks, ParticleCanvas, Features],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
