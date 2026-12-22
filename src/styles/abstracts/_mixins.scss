@@ -147,6 +147,103 @@
   }
 }
 
+@mixin gradient-button {
+  @include flexbox(row, center, center);
+  min-width: 12.25rem;
+  max-width: 100%;
+  padding: var(--space-2xs);
+
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-image: linear-gradient(
+    144deg,
+    var(--clr-ear-left),
+    var(--primary-700) 50%,
+    var(--clr-ear-right)
+  );
+  box-shadow: 0 15px 30px -5px var(--clr-ear-left-glow);
+
+  color: var(--text-primary);
+  font-family: var(--ff-sans);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  line-height: 1em;
+  white-space: nowrap;
+  text-decoration: none;
+
+  user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+
+  span {
+    width: 100%;
+    height: 100%;
+    padding: var(--space-lg) var(--space-xl);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-chassis);
+    transition: background-color 300ms;
+  }
+
+  &:hover span,
+  &:focus-visible span {
+    background-color: color-mix(in srgb, var(--surface-chassis) 85%, transparent);
+  }
+
+  @include respond-to(md) {
+    min-width: 8.75rem;
+    font-size: var(--fs-body);
+  }
+}
+
+@mixin glow-headline {
+  position: relative;
+  isolation: isolate;
+  font-size: var(--fs-d1);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: -1rem;
+    width: 60%;
+    z-index: -1;
+    filter: blur(6rem);
+    pointer-events: none;
+    animation: cloudMorph 9s ease-in-out infinite alternate;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &::before {
+    left: 0;
+    background: var(--clr-ear-left-glow);
+  }
+
+  &::after {
+    right: 0;
+    background: var(--clr-ear-right-glow);
+    animation-duration: 13s;
+    animation-delay: -5s;
+  }
+
+  @keyframes cloudMorph {
+    0% {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    50% {
+      border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+      transform: translate(0.75rem, -0.5rem) rotate(8deg) scale(1.08);
+    }
+    100% {
+      border-radius: 50% 50% 40% 60% / 40% 50% 60% 50%;
+      transform: translate(-0.5rem, 0.5rem) rotate(-6deg) scale(0.95);
+    }
+  }
+}
+
 // ==========================================
 // 4. AUDIO-RACK SCROLLBAR
 // ==========================================
