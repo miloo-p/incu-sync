@@ -183,6 +183,10 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
       $$\text{Finale Kurve} = \text{Gehörkompensation (dB HL)} + \text{AutoEQ-Hardwarekorrektur}$$
 - [ ] Automatisches Nachjustieren des Pre-Amps auf Basis der kombinierten Gesamtkurve.
 - [ ] > **Edit:** **Output-Begrenzung (Limiter)** mit der Unbehaglichkeitsschwelle (US) aus dem Audiogramm, angelehnt an den Output-Teil von POGO. Braucht eine erweiterte Eingabe (US-Werte) und einen Bezug zwischen digitalem Pegel und Lautstärke im Ohr (Windows-Lautstärke, Kopfhörer).
+- [ ] > **Edit:** **Idee: Kompressor pro Frequenzband**, der leise Stellen stark anhebt und laute kaum, wie in modernen Hörgeräten. Das würde bei großem Hörverlust (über 60 dB HL) mehr bringen als ein Equalizer, der beides gleich stark anhebt.
+  - Equalizer APO kann das nicht selbst, es bräuchte ein VST-Plugin.
+  - Vorher klären: Rückt IncuSync damit noch näher an ein Hörgerät, also an ein Medizinprodukt (siehe 1.11)?
+  - Kein Ersatz dafür: die anderen Bänder absenken. Zusammen mit dem Pre-Amp ergibt das dieselbe Kurve wie eine höhere Obergrenze.
 
 ### 2.2 Desktop Export Hub (Strategy Pattern)
 
