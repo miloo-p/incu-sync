@@ -1,0 +1,62 @@
+@use '../../../../../styles/abstracts/mixins' as *;
+
+.ab-player {
+  @include flexbox(column, flex-start, stretch, var(--space-md));
+
+  &__examples {
+    @include flexbox(column, flex-start, stretch, var(--space-sm));
+  }
+
+  &__deck {
+    @include flexbox(row, space-between, center, var(--space-sm) var(--space-md));
+    flex-wrap: wrap;
+  }
+
+  &__keys {
+    @include flexbox(row, flex-start, stretch, var(--space-sm));
+
+    @include respond-to(sm) {
+      flex: 1 1 100%;
+    }
+  }
+
+  &__key {
+    @include hardware-key;
+    min-height: 2.5rem;
+    white-space: nowrap;
+
+    @include respond-to(sm) {
+      flex: 1;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--neutral-900);
+      outline-offset: 3px;
+    }
+  }
+
+  &__key--play {
+    display: grid;
+    place-items: center;
+    min-width: 4rem;
+  }
+
+  &__icon {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  &__hint {
+    margin: 0;
+
+    color: color-mix(in srgb, var(--text-inverse) 75%, transparent);
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+  }
+}

@@ -37,3 +37,19 @@ export interface ExportConfig {
   /** Curve points for the right ear, sorted by frequency. Together they form its `GraphicEQ:` line. */
   rightEar: FilterConfig[];
 }
+
+/** A recording the A/B player can play. */
+export interface Track {
+  /** Label of its key. */
+  name: string;
+  /** Path of the audio file, relative to the page. */
+  file: string;
+}
+
+/** A typical hearing loss that can be loaded with one key. */
+export interface ExampleAudiogram {
+  /** Label of its key. */
+  name: string;
+  /** Thresholds in dB HL for both ears, one per entry in `EqCalc.frequencies`. */
+  thresholds: number[];
+}

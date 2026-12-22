@@ -60,11 +60,20 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 
 ### 1.5 In-Browser Live A/B-Testing Engine (Web Audio API)
 
-- [ ] Initialisierung eines browser-nativen `AudioContext`.
-- [ ] Implementierung eines Audioplayers mit integriertem, dynamischem Referenz-Audiofile.
-- [ ] Aufbau einer seriellen Filterkette (`BiquadFilterNode` Daisy Chain) für jedes Frequenzband.
-- [ ] Dynamisches Patching: Fader-Bewegungen aktualisieren die `gain.value`-Parameter der jeweiligen Biquad-Filter ohne Audio-Dropouts.
-- [ ] Bypass-Schalter (Clean vs. Calibrated) für den direkten A/B-Hörvergleich im Browser.
+- [x] Initialisierung eines browser-nativen `AudioContext`.
+- [x] Implementierung eines Audioplayers mit integriertem, dynamischem Referenz-Audiofile.
+- [x] Aufbau einer seriellen Filterkette (`BiquadFilterNode` Daisy Chain) für jedes Frequenzband.
+- [x] Dynamisches Patching: Fader-Bewegungen aktualisieren die `gain.value`-Parameter der jeweiligen Biquad-Filter ohne Audio-Dropouts.
+- [x] Bypass-Schalter (Clean vs. Calibrated) für den direkten A/B-Hörvergleich im Browser.
+
+> **Edit:** Umgesetzt als Tastenreihe im Panel (`AbPlayer`), den Klang macht der Service `AbPlayback`.
+
+- Klangweg: Aufnahme → Pre-Amp → pro Ohr 7 Glockenfilter (`EqCalc.filters`). „Original“ setzt alle Filter auf 0 dB, dann ändern sie nichts. Es gibt also nur eine Kette, und beim Umschalten springt nichts.
+- Der Pre-Amp gilt für beide Versionen, der Bass bleibt gleich laut. Gemessen mit beiden Aufnahmen und fünf Audiogrammen: Spitze höchstens −3.6 dB, nichts übersteuert.
+- Start mit „Corrected“, der lauteren Version. Wer dort die Lautstärke einstellt, erlebt beim Umschalten nur leiser.
+- Aufnahmen austauschen: Datei nach `public/assets/audio/`, Zeile in `ab-player/tracks.ts`. Beide sind CC0: „The Raven“ (LibriVox) und „Midnight Cruiser“ (Zane Little Music).
+- **Bekannte Grenze:** An den sieben Frequenzen klingt der Player wie der Export, dazwischen etwas leiser: 2 bis 4 dB um 5–6 kHz bei den Beispielen, höchstens etwa 5 dB. Grund: Der Export ist ein `GraphicEQ` mit geraden Strecken, der Player nutzt Glocken. Halboktav-Filter oder ein kleineres Q bringen wenig oder machen `correctFilterGains` instabil.
+- Weggelassen: eigene Dateien, Fortschrittsbalken, Lautstärkeregler, Pegelanzeige.
 
 ### 1.6 Export Engine (Equalizer APO Target)
 
@@ -164,6 +173,7 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 - [x] > **Edit:** In der öffentlichen Version auf GitHub Pages ist der Export aus. Unter dem Button steht zum Ausklappen, warum, und darunter eine Beispiel-`config.txt` aus erfundenen, milden Werten.
   - Grund: Offen ist, ob IncuSync als Medizinprodukt gilt (Audiogramm und Anpassformel deuten auf den Ausgleich eines Hörverlusts). Bis das geklärt ist, gibt es keinen Download.
   - Schalter `exportEnabled` in `src/environments/`: `false` für den Produktions-Build, `true` für `ng serve` und die Tests.
+  - Der A/B-Player (1.5) hängt am selben Schalter: Öffentlich spielt er nur drei typische Hörverluste aus dem Hörforschungsprojekt Clarity (`ab-player/example-audiograms.ts`), lokal die eigenen Werte.
   - Footer: „is not a medical device“ entfernt, weil das der offenen Frage widerspricht.
   - Offen: Die Anleitung (1.10) und die Feature-Karte „Equalizer APO Export“ setzen den Download noch voraus.
 

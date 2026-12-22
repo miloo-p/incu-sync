@@ -77,10 +77,19 @@ export class EqCalc {
   });
 
   /**
-   * Peaking filters (Q 1.41) of the active ear, corrected so that together they hit the NAL-R targets.
-   * They give the EQ curve its smooth shape and are what the A/B player will use.
+   * Peaking filters (Q 1.41) of both ears, corrected so that together they hit the NAL-R targets.
+   * The A/B player runs its sound through them.
    */
-  readonly activeEarFilters = computed(() => correctFilterGains(this.activeEarTargets()));
+  readonly filters = computed(() => {
+    const { left, right } = this.targets();
+    return { left: correctFilterGains(left), right: correctFilterGains(right) };
+  });
+
+  /** The peaking filters of the active ear; they give the EQ curve its smooth shape. */
+  readonly activeEarFilters = computed(() => {
+    const { left, right } = this.filters();
+    return this.activeChannel() === 'right' ? right : left;
+  });
 
   /**
    * True as soon as one gain reaches `VOLUME_WARNING_GAIN_DB`. The pre-amp only prevents
@@ -144,6 +153,16 @@ export class EqCalc {
   setEarsLinked(linked: boolean): void {
     this.earsLinked.set(linked);
     if (linked) this.copyToOtherEar();
+  }
+
+  /**
+   * Replaces the thresholds of both ears and links them, e.g. to load an example.
+   *
+   * @param thresholds - Thresholds in dB HL, one per entry in `frequencies`.
+   */
+  setBothEars(thresholds: number[]): void {
+    this.activeEar().set([...thresholds]);
+    this.setEarsLinked(true);
   }
 
   /** Copies all thresholds of the active ear to the other ear. */

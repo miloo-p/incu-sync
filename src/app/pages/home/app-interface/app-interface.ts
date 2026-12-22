@@ -5,6 +5,7 @@ import { buildEqualizerConfiguration } from '../../../core/generators/equalizer-
 import { EqCalc } from '../../../core/services/eq-calc';
 import { Export } from '../../../core/services/export';
 import { ExportBtn } from '../../../shared/components/export-btn/export-btn';
+import { AbPlayer } from './ab-player/ab-player';
 import { AdaptationKnob } from './adaptation-knob/adaptation-knob';
 import { AmbientLight } from './ambient-light/ambient-light';
 import { ChannelToggle } from './channel-toggle/channel-toggle';
@@ -34,7 +35,15 @@ function buildExampleConfig(): string {
 @Component({
   selector: 'app-app-interface',
   standalone: true,
-  imports: [AdaptationKnob, AmbientLight, ChannelToggle, ExportBtn, PanelStatus, RotateHint],
+  imports: [
+    AbPlayer,
+    AdaptationKnob,
+    AmbientLight,
+    ChannelToggle,
+    ExportBtn,
+    PanelStatus,
+    RotateHint,
+  ],
   templateUrl: './app-interface.html',
   styleUrl: './app-interface.scss',
 })

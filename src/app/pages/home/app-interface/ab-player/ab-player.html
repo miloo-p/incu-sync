@@ -1,1 +1,76 @@
-<p>ab-player works!</p>
+<section class="ab-player" aria-label="A/B player">
+  @if (!playsOwnValues) {
+    <div class="ab-player__examples">
+      <p class="ab-player__hint">
+        This demo only plays typical hearing losses. The full app will use the values you enter.
+      </p>
+      <div class="ab-player__keys" role="group" aria-label="Example hearing loss">
+        @for (example of examples; track example.name) {
+          <button
+            type="button"
+            class="ab-player__key"
+            [attr.aria-pressed]="activeExample() === example"
+            (click)="eqService.setBothEars(example.thresholds)"
+          >
+            {{ example.name }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="ab-player__deck">
+    <button
+      type="button"
+      class="ab-player__key ab-player__key--play"
+      aria-label="Play"
+      [attr.aria-pressed]="playback.playing()"
+      [disabled]="!canPlay()"
+      (click)="togglePlay()"
+    >
+      <svg class="ab-player__icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path [attr.d]="playback.playing() ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'" />
+      </svg>
+    </button>
+
+    <div class="ab-player__keys" role="group" aria-label="Version">
+      <button
+        type="button"
+        class="ab-player__key"
+        [attr.aria-pressed]="!playback.corrected()"
+        (click)="playback.corrected.set(false)"
+      >
+        A Original
+      </button>
+      <button
+        type="button"
+        class="ab-player__key"
+        [attr.aria-pressed]="playback.corrected()"
+        (click)="playback.corrected.set(true)"
+      >
+        B Corrected
+      </button>
+    </div>
+
+    <div class="ab-player__keys" role="group" aria-label="Recording">
+      @for (option of tracks; track option.name) {
+        <button
+          type="button"
+          class="ab-player__key"
+          [attr.aria-pressed]="track() === option"
+          (click)="selectTrack(option)"
+        >
+          {{ option.name }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <p class="ab-player__hint">
+    @if (!canPlay()) {
+      {{ playsOwnValues ? 'Enter your values first.' : 'Pick a hearing loss first.' }}
+    }
+    Use headphones and start quiet. If Equalizer APO is running, switch it off first, or you hear
+    the boost twice.
+  </p>
+</section>
