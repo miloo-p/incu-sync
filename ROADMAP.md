@@ -167,6 +167,15 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
   - Footer: „is not a medical device“ entfernt, weil das der offenen Frage widerspricht.
   - Offen: Die Anleitung (1.10) und die Feature-Karte „Equalizer APO Export“ setzen den Download noch voraus.
 
+### 1.12 Impressum & Datenschutz
+
+- [x] > **Edit:** `/imprint` und `/legal-notice` (Datenschutzerklärung) haben Inhalt statt Platzhalter, beide nutzen `legal/legal.scss`. Keine Cookies, kein Tracking, Schriften liegen lokal; genannt wird GitHub als Hoster, weil dort IP-Adressen gespeichert werden.
+  - Ohne Hinweis auf die EU-Plattform zur Streitbeilegung: Sie wurde am 20. Juli 2025 abgeschaltet.
+- [ ] > **Edit:** **Umzug zu Hetzner** (`incusync.de`), falls es ein eigenes Hosting gibt:
+  - Abschnitt „Hosting“ in der Datenschutzerklärung auf Hetzner umschreiben und einen Vertrag zur Auftragsverarbeitung mit Hetzner abschließen.
+  - `--base-href` von `/incu-sync/` auf `/` ändern und den Deploy-Workflow anpassen.
+  - Den Webserver so einstellen, dass Unterseiten wie `/imprint` auch direkt aufgerufen funktionieren.
+
 ---
 
 ## Phase 2: Hardware Compensation & Advanced Hub

@@ -1,7 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { App } from './app/app';
-import { provideRouter } from '@angular/router';
-import { routes } from './app/app.routes';
+import { appConfig } from './app/app.config';
 
 /**
  * Initializes the global Angular execution context and bootstraps the primary application root component.
@@ -11,6 +10,4 @@ import { routes } from './app/app.routes';
  * Intercepts and logs structural initialization faults during the asynchronous mounting sequence
  * to prevent silent runtime execution failures.
  */
-bootstrapApplication(App, {
-  providers: [provideRouter(routes)],
-}).catch((err) => console.error(err));
+bootstrapApplication(App, appConfig).catch((err) => console.error(err));
