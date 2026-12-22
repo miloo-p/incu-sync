@@ -2,7 +2,7 @@ import { FilterConfig } from '../../models/interfaces';
 
 /**
  * How often `correctFilterGains` measures and readjusts. 50 rounds already get within 0.01 dB,
- * even when every filter wants 30 dB; 100 leave room and still take under a millisecond.
+ * even when every filter wants 20 dB; 100 leave room and still take under a millisecond.
  */
 const CORRECTION_ROUNDS = 100;
 
@@ -44,7 +44,7 @@ export function combinedGainDb(filters: FilterConfig[], frequency: number): numb
  * by the difference to its target. Gains may end up slightly negative: a small cut
  * cancels the spill-over from a strong neighbour.
  *
- * @param targets - One filter per frequency; its gain is the target, e.g. from POGO.
+ * @param targets - One filter per frequency; its gain is the target, e.g. from NAL-R.
  * @returns New filters with the same frequency and Q but corrected gains. `targets` stays unchanged.
  */
 export function correctFilterGains(targets: FilterConfig[]): FilterConfig[] {

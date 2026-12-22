@@ -37,6 +37,10 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 
 - [ ] **Kompensationsformel:** Berechnung des Ziel-Gains anhand etablierter Anpassungsformeln (modifizierte Half-Gain-Rule: $\text{Gain} \approx 0.5 \times \text{dB HL}$ mit Gehörgangsresonanz-Dämpfung bei 3–4 kHz).
   > **Entschieden:** POGO (McCandless & Lyregaard, 1983), nur der Gain-Teil: $\text{Gain} = 0.5 \times \text{dB HL} + k(f)$ mit $k = -10$ dB bei 125/250 Hz, $-5$ dB bei 500 Hz, sonst 0; negative Werte → 0. Keine zusätzliche „ab 20 dB HL“-Schwelle. Die Gehörgangsresonanz-Dämpfung entfällt, denn sie hängt beim Kopfhörer vom Modell ab und gehört zur OPRA-Korrektur in Phase 2. Die 125-Hz-Korrektur ist eine eigene Annahme, POGO nennt dafür keinen Wert.
+  > **Edit:** Abgelöst durch **NAL-R** (Byrne & Dillon, 1986) in `core/calculations/nal-r.ts`: $\text{Gain} = 0.15 \times \text{Durchschnitt}_{500, 1000, 2000} + 0.31 \times \text{dB HL} + k(f)$ mit $k = -17$ (250 Hz), $-8$ (500 Hz), $+1$ (1 kHz), $-1$ (2 kHz), $-2$ (4 kHz). Konstanten aus dem Anhang von Zhang et al. 2010 (PMC2836422).
+  >
+  > - Obergrenze **20 dB** statt 30 dB, Lautstärke-Hinweis ab **15 dB** statt 20 dB.
+  > - Eigene Regeln: 125 Hz und Frequenzen ohne Hörverlust werden nie angehoben. 8 kHz nutzt den Wert von 6 kHz ($-2$), weil NAL-R dort endet.
 - [ ] **Digital Headroom Management:** Dynamische Pre-Amp-Kalkulation:
       $$\text{PreAmp} = -\max(\text{Gain}_{\text{left}}, \text{Gain}_{\text{right}}) - 1.0\text{ dB}$$
       Verhindert digitales Clipping bei Anhebungen vollständig.
@@ -114,6 +118,7 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 - Rechnen und Drucken getrennt: Der Generator formatiert nur, Gain und Pre-Amp berechnet Schritt 4.
 - Die Datei endet mit `\n` (Konvention für Textdateien, nichts klebt beim Anhängen aneinander).
 - Gain-Formel POGO statt NAL-R: linear (passt zu statischen PK-Filtern), etabliert, und die NAL-R-Konstanten sind in den Quellen widersprüchlich.
+  > **Edit:** Umgestellt auf NAL-R, die Konstanten sind geklärt (siehe 1.3).
 - IncuSync ist kein Medizinprodukt und ersetzt keine Hörgeräte-Anpassung; ein Hinweis dazu gehört in die App.
 - Für den Kopfhörer-EQ zählt die Luftleitung im Audiogramm, nicht die Knochenleitung.
 

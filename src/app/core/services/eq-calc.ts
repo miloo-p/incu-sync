@@ -1,20 +1,20 @@
 import { computed, Injectable, signal, WritableSignal } from '@angular/core';
 import { ExportConfig, FilterConfig } from '../../models/interfaces';
 import { correctFilterGains } from '../calculations/filter-curve';
-import { calculatePogoGain } from '../calculations/pogo';
+import { calculateNalRGain } from '../calculations/nal-r';
 import { calculatePreAmp } from '../calculations/pre-amp';
 
 /** Q for filters one octave wide, matching the octave grid of `frequencies`. */
 const OCTAVE_Q = 1.41;
 
 /**
- * From this POGO gain on (= 40 dB HL), the config carries a volume warning.
+ * From this gain on, the config carries a volume warning.
  * Our own choice; there is no standard value.
  */
-export const VOLUME_WARNING_GAIN_DB = 20;
+export const VOLUME_WARNING_GAIN_DB = 15;
 
 /**
- * Selectable acclimatization levels: the share of the full POGO gain that is used.
+ * Selectable acclimatization levels: the share of the full NAL-R gain that is used.
  * Like hearing aid fittings, new users can start lower and step up while they get used to the sound.
  */
 export const ACCLIMATIZATION_LEVELS: readonly number[] = [0.2, 0.4, 0.6, 0.8, 1];
@@ -35,7 +35,7 @@ export class EqCalc {
   /** The ear that inputs and drag handles currently edit. */
   readonly activeChannel = signal<'right' | 'left'>('right');
 
-  /** Share of the full POGO gain in use, one of `ACCLIMATIZATION_LEVELS`. */
+  /** Share of the full NAL-R gain in use, one of `ACCLIMATIZATION_LEVELS`. */
   readonly acclimatization = signal(1);
 
   /** True as soon as one ear has a threshold above 0 dB HL; until then there is nothing to export. */
@@ -53,40 +53,40 @@ export class EqCalc {
     return this.earsLinked() || !activeEmpty || otherEmpty;
   });
 
-  /** The POGO targets of both ears, one filter per frequency. Shared by the warning and the export. */
-  private readonly pogoTargets = computed(() => ({
-    left: this.toPogoTargets(this.leftEarDb()),
-    right: this.toPogoTargets(this.rightEarDb()),
+  /** The NAL-R targets of both ears, one filter per frequency. Shared by the warning and the export. */
+  private readonly targets = computed(() => ({
+    left: this.toTargets(this.leftEarDb()),
+    right: this.toTargets(this.rightEarDb()),
   }));
 
-  /** The POGO targets of the active ear, one per frequency; their gains are what the export writes. */
+  /** The NAL-R targets of the active ear, one per frequency; their gains are what the export writes. */
   readonly activeEarTargets = computed(() => {
-    const { left, right } = this.pogoTargets();
+    const { left, right } = this.targets();
     return this.activeChannel() === 'right' ? right : left;
   });
 
   /**
-   * Peaking filters (Q 1.41) of the active ear, corrected so that together they hit the POGO targets.
+   * Peaking filters (Q 1.41) of the active ear, corrected so that together they hit the NAL-R targets.
    * They give the EQ curve its smooth shape and are what the A/B player will use.
    */
   readonly activeEarFilters = computed(() => correctFilterGains(this.activeEarTargets()));
 
   /**
-   * True as soon as one POGO gain reaches `VOLUME_WARNING_GAIN_DB`. The pre-amp only prevents
+   * True as soon as one gain reaches `VOLUME_WARNING_GAIN_DB`. The pre-amp only prevents
    * digital clipping; it doesn't stop people from turning the volume up too far.
    */
   readonly needsVolumeWarning = computed(() => {
-    const { left, right } = this.pogoTargets();
+    const { left, right } = this.targets();
     return [...left, ...right].some((target) => target.gain >= VOLUME_WARNING_GAIN_DB);
   });
 
   /**
    * The Equalizer APO settings for the current audiogram. Recalculates by itself whenever an ear changes.
-   * The export is a `GraphicEQ`, which draws the curve straight through its points: the POGO targets
+   * The export is a `GraphicEQ`, which draws the curve straight through its points: the NAL-R targets
    * go in unchanged, and since the curve never rises above its highest point, the pre-amp from them is enough.
    */
   readonly exportConfig = computed((): ExportConfig => {
-    const { left, right } = this.pogoTargets();
+    const { left, right } = this.targets();
     return {
       preAmp: calculatePreAmp([...left, ...right].map((target) => target.gain)),
       volumeWarning: this.needsVolumeWarning(),
@@ -105,7 +105,7 @@ export class EqCalc {
   }
 
   /**
-   * Sets how much of the full POGO gain is used; gains, pre-amp, warning and export follow.
+   * Sets how much of the full NAL-R gain is used; gains, pre-amp, warning and export follow.
    *
    * @param level - One of `ACCLIMATIZATION_LEVELS`, e.g. 0.6 for 60 %.
    */
@@ -159,16 +159,19 @@ export class EqCalc {
   }
 
   /**
-   * Turns the thresholds of one ear into one filter per frequency, with the POGO gain,
+   * Turns the thresholds of one ear into one filter per frequency, with the NAL-R gain,
    * scaled by the acclimatization level, as its target.
    *
    * @param hearingLossDb - Thresholds in dB HL, one per entry in `frequencies`.
    * @returns One octave-wide filter per frequency.
    */
-  private toPogoTargets(hearingLossDb: number[]): FilterConfig[] {
+  private toTargets(hearingLossDb: number[]): FilterConfig[] {
+    const lossAt = (frequency: number) => hearingLossDb[this.frequencies.indexOf(frequency)];
+    const averageLossDb = (lossAt(500) + lossAt(1000) + lossAt(2000)) / 3;
+
     return this.frequencies.map((frequency, i) => ({
       frequency,
-      gain: calculatePogoGain(frequency, hearingLossDb[i]) * this.acclimatization(),
+      gain: calculateNalRGain(frequency, hearingLossDb[i], averageLossDb) * this.acclimatization(),
       qFactor: OCTAVE_Q,
     }));
   }

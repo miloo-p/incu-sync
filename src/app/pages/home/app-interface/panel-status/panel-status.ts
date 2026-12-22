@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { MAX_GAIN_DB } from '../../../../core/calculations/pogo';
+import { MAX_GAIN_DB } from '../../../../core/calculations/nal-r';
 import { calculatePreAmp } from '../../../../core/calculations/pre-amp';
 import { EqCalc, VOLUME_WARNING_GAIN_DB } from '../../../../core/services/eq-calc';
 
@@ -13,7 +13,7 @@ const START_QUIET_PRE_AMP_DB = calculatePreAmp([VOLUME_WARNING_GAIN_DB]);
 const SWEEP_EDGE_DEG = 45;
 
 /** The values printed on the scale, in dB. */
-const SCALE_DB = [0, -10, -20, -30];
+const SCALE_DB = [0, -5, -10, -15, -20];
 
 /**
  * Turns a pre-amp into a needle angle: 0 dB at the left end of the scale, full scale at the right end.

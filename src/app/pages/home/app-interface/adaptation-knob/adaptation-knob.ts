@@ -10,7 +10,7 @@ const DRAG_PX_PER_STEP = 24;
 /** Pointer travel in px below which a press counts as a click instead of a drag. */
 const CLICK_TOLERANCE_PX = 4;
 
-/** Rotary knob on the device panel for the acclimatization level: how much of the full POGO gain is used. */
+/** Rotary knob on the device panel for the acclimatization level: how much of the full NAL-R gain is used. */
 @Component({
   selector: 'app-adaptation-knob',
   imports: [],

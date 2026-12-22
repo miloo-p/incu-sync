@@ -17,7 +17,7 @@ describe('PanelStatus', () => {
     await fixture.whenStable();
   });
 
-  it('shows the pre-amp and lights the start quiet lamp from 20 dB gain on', async () => {
+  it('shows the pre-amp and lights the start quiet lamp from 15 dB gain on', async () => {
     // Vorbereiten
     const element: HTMLElement = fixture.nativeElement;
     const ledBefore = element.querySelector('.panel-status__led--on');
@@ -29,7 +29,7 @@ describe('PanelStatus', () => {
     // Prüfen
     expect(ledBefore).toBeNull();
     expect(element.querySelector('.panel-status__meter .panel-status__readout')?.textContent?.trim()).toBe(
-      '-21 dB',
+      '-17 dB',
     );
     expect(element.querySelector('.panel-status__led--on')).not.toBeNull();
   });
@@ -45,12 +45,12 @@ describe('PanelStatus', () => {
     // Ausführen
     service.updateValue(3, 40);
     await fixture.whenStable();
-    const atMinus21 = angle();
+    const atMinus17 = angle();
     service.updateValue(6, 120);
     await fixture.whenStable();
 
     // Prüfen
-    expect(atMinus21).toBeCloseTo(15.97, 1);
+    expect(atMinus17).toBeCloseTo(27.86, 1);
     expect(angle()).toBe(45);
   });
 });

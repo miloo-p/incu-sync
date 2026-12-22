@@ -49,7 +49,7 @@ describe('AppInterface', () => {
     const gains = [...fixture.nativeElement.querySelectorAll('.input-column__gain')].map(
       (gain: HTMLElement) => gain.textContent?.trim(),
     );
-    expect(gains).toEqual(['0', '0', '0', '0', '+27.5', '0', '0']);
+    expect(gains).toEqual(['0', '0', '0', '0', '+18.8', '0', '0']);
   });
 
   it('allows the export and shows the volume warning in development', async () => {
@@ -103,11 +103,11 @@ describe('AppInterface', () => {
       const text: string = demo.nativeElement.querySelector('pre').textContent;
       const lines = text.replaceAll('\u00a0', ' ').trim().split('\n');
       expect(lines).toEqual([
-        'Preamp: -14 dB',
+        'Preamp: -10 dB',
         'Channel: L',
-        'GraphicEQ: 125 0; 250 0; 500 2.5; 1000 7.5; 2000 10; 4000 12.5; 8000 12.5; 16000 0',
+        'GraphicEQ: 125 0; 250 0; 500 0; 1000 8.2; 2000 7.7; 4000 8.3; 8000 8.3; 16000 0',
         'Channel: R',
-        'GraphicEQ: 125 0; 250 0; 500 0; 1000 7.5; 2000 7.5; 4000 10; 8000 10; 16000 0',
+        'GraphicEQ: 125 0; 250 0; 500 0; 1000 7.7; 2000 5.7; 4000 6.2; 8000 6.2; 16000 0',
       ]);
     });
   });

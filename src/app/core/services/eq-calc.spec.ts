@@ -81,20 +81,20 @@ describe('EqCalc', () => {
     expect(service.hasHearingLoss()).toBe(true);
   });
 
-  it('warns about the volume from a gain of 20 dB on', () => {
-    // Ausführen: 38 dB HL at 1 kHz → POGO 19 dB
+  it('warns about the volume from a gain of 15 dB on', () => {
+    // Ausführen: 38 dB HL at 1 kHz → 14.7 dB
     service.updateValue(3, 38);
-    const at19 = service.needsVolumeWarning();
-    // 40 dB HL → POGO 20 dB
-    service.updateValue(3, 40);
-    const at20 = service.needsVolumeWarning();
+    const below15 = service.needsVolumeWarning();
+    // 39 dB HL → 15.04 dB
+    service.updateValue(3, 39);
+    const above15 = service.needsVolumeWarning();
 
     // Prüfen
-    expect(at19).toBe(false);
-    expect(at20).toBe(true);
+    expect(below15).toBe(false);
+    expect(above15).toBe(true);
   });
 
-  it('scales every POGO gain and the pre-amp by the acclimatization level', () => {
+  it('scales every gain and the pre-amp by the acclimatization level', () => {
     // Vorbereiten
     service.updateValue(4, 55);
 
@@ -102,22 +102,22 @@ describe('EqCalc', () => {
     service.setAcclimatization(0.4);
 
     // Prüfen
-    expect(service.activeEarTargets()[4].gain).toBeCloseTo(11);
-    expect(service.exportConfig().preAmp).toBe(-12);
-    expect(service.exportConfig().rightEar[4].gain).toBeCloseTo(11);
+    expect(service.activeEarTargets()[4].gain).toBeCloseTo(7.52);
+    expect(service.exportConfig().preAmp).toBe(-9);
+    expect(service.exportConfig().rightEar[4].gain).toBeCloseTo(7.52);
   });
 
-  it('gives the POGO gain of the active ear for every band', () => {
+  it('gives the NAL-R gain of the active ear for every band', () => {
     // Vorbereiten
-    service.updateValue(4, 55);
+    service.rightEarDb.set([10, 10, 20, 30, 45, 60, 0]);
 
     // Ausführen
-    const right = service.activeEarTargets().map((target) => target.gain);
+    const right = service.activeEarTargets().map((target) => Number(target.gain.toFixed(2)));
     service.setChannel('left');
     const left = service.activeEarTargets().map((target) => target.gain);
 
     // Prüfen
-    expect(right).toEqual([0, 0, 0, 0, 27.5, 0, 0]);
+    expect(right).toEqual([0, 0, 2.95, 15.05, 17.7, 20, 0]);
     expect(left).toEqual([0, 0, 0, 0, 0, 0, 0]);
   });
 
@@ -131,7 +131,7 @@ describe('EqCalc', () => {
     const left = service.activeEarFilters();
 
     // Prüfen
-    expect(combinedGainDb(right, 1000)).toBeCloseTo(20, 1);
+    expect(combinedGainDb(right, 1000)).toBeCloseTo(15.4, 1);
     expect(right.every((filter) => filter.qFactor === 1.41)).toBe(true);
     expect(combinedGainDb(left, 1000)).toBeCloseTo(0, 1);
   });
@@ -146,10 +146,10 @@ describe('EqCalc', () => {
 
     // Prüfen
     expect(before.preAmp).toBe(-1);
-    expect(after.preAmp).toBe(-21);
-    expect(after.rightEar[3].gain).toBe(20);
+    expect(after.preAmp).toBe(-17);
+    expect(after.rightEar[3].gain).toBeCloseTo(15.4);
     expect(after.leftEar.every((filter) => filter.gain === 0)).toBe(true);
     expect(before.volumeWarning).toBe(false);
-    expect(after.volumeWarning).toBe(true); // 20 dB gain reaches the warning
+    expect(after.volumeWarning).toBe(true);
   });
 });
