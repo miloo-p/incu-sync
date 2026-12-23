@@ -1,12 +1,16 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { GENERAL_ENTRIES, TROUBLESHOOTING_ENTRIES } from './faq-entries';
 
-/** The two lists of the FAQ: questions about IncuSync or help when something goes wrong. */
-type FaqTopic = 'general' | 'troubleshooting';
+/** The lists of the FAQ with the name on their key, in the order they are shown. */
+const TOPICS = [
+  { name: 'General & Tech', entries: GENERAL_ENTRIES },
+  { name: 'Troubleshooting', entries: TROUBLESHOOTING_ENTRIES },
+];
 
 /**
  * FAQ below the setup guide: two keys switch between general questions and troubleshooting.
  * The texts live in `faq-entries.ts`; this component only picks the list to show.
+ * Both lists stay on the page on top of each other, so switching never changes the height.
  */
 @Component({
   selector: 'app-faq',
@@ -15,11 +19,9 @@ type FaqTopic = 'general' | 'troubleshooting';
   styleUrl: './faq.scss',
 })
 export class Faq {
-  /** The pressed key. */
-  protected readonly topic = signal<FaqTopic>('general');
+  /** The keys and their lists. */
+  protected readonly topics = TOPICS;
 
-  /** The questions of the pressed key. */
-  protected readonly entries = computed(() =>
-    this.topic() === 'general' ? GENERAL_ENTRIES : TROUBLESHOOTING_ENTRIES,
-  );
+  /** The topic of the pressed key. */
+  protected readonly topic = signal(TOPICS[0]);
 }

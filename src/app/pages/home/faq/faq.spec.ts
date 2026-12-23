@@ -8,8 +8,9 @@ describe('Faq', () => {
   let element: HTMLElement;
 
   const keys = () => [...element.querySelectorAll<HTMLButtonElement>('.faq__topic')];
+  const visibleList = () => element.querySelector('.faq__list:not(.faq__list--hidden)')!;
   const questions = () =>
-    [...element.querySelectorAll('.faq__question')].map((question) => question.textContent);
+    [...visibleList().querySelectorAll('.faq__question')].map((question) => question.textContent);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -38,8 +39,22 @@ describe('Faq', () => {
     // Prüfen
     expect(keys().map((key) => key.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
     expect(questions()).toEqual(TROUBLESHOOTING_ENTRIES.map((entry) => entry.question));
-    expect([...element.querySelectorAll('.faq__steps li')].map((step) => step.textContent)).toEqual(
-      steps,
-    );
+    expect(
+      [...visibleList().querySelectorAll('.faq__steps li')].map((step) => step.textContent),
+    ).toEqual(steps);
+  });
+
+  it('keeps an answer open while the other topic is shown', async () => {
+    // Vorbereiten
+    visibleList().querySelector('details')!.open = true;
+
+    // Ausführen
+    keys()[1].click();
+    await fixture.whenStable();
+    keys()[0].click();
+    await fixture.whenStable();
+
+    // Prüfen
+    expect(visibleList().querySelector('details')!.open).toBe(true);
   });
 });

@@ -138,6 +138,7 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 ### 1.7 FAQ
 
 - [x] > **Edit:** Section „Questions, answered“ unter der Anleitung auf Home (`Faq` in `pages/home/faq/`). Zwei Tasten schalten zwischen „General & Tech“ und „Troubleshooting“ um, die Fragen klappen einzeln auf.
+  - Beide Listen liegen übereinander, die andere ist nur unsichtbar. So bleibt die Section beim Umschalten gleich hoch, und geöffnete Antworten bleiben offen.
   - Alle Texte stehen als zwei Arrays in `faq-entries.ts`. Die Reihenfolge dort ist die Reihenfolge auf der Seite, `steps` ist optional und wird zur nummerierten Liste.
   - Neu ist „Who is IncuSync not for?“ nach fachlichem Rat: Kinder, schwankender oder schnell wachsender Hörverlust, ungeklärter Unterschied zwischen den Ohren oder zwischen Luft- und Knochenleitung, starke Geräuschempfindlichkeit, Tinnitus, der mit der Lautstärke wächst.
   - Equalizer APO braucht die Audioverbesserungen von Windows. Wer sie ausschaltet, hört keinen Unterschied (Quelle: Wiki von Equalizer APO).

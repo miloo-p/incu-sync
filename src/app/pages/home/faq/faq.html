@@ -2,40 +2,38 @@
   <header class="faq__header">
     <h2 id="faq-headline" class="faq__headline">Questions, answered</h2>
     <div class="faq__topics" role="group" aria-label="Topic">
-      <button
-        type="button"
-        class="faq__topic"
-        [attr.aria-pressed]="topic() === 'general'"
-        (click)="topic.set('general')"
-      >
-        General &amp; Tech
-      </button>
-      <button
-        type="button"
-        class="faq__topic"
-        [attr.aria-pressed]="topic() === 'troubleshooting'"
-        (click)="topic.set('troubleshooting')"
-      >
-        Troubleshooting
-      </button>
+      @for (option of topics; track option.name) {
+        <button
+          type="button"
+          class="faq__topic"
+          [attr.aria-pressed]="topic() === option"
+          (click)="topic.set(option)"
+        >
+          {{ option.name }}
+        </button>
+      }
     </div>
   </header>
 
-  <div class="faq__list">
-    @for (entry of entries(); track entry.question) {
-      <details class="faq__entry">
-        <summary class="faq__question">{{ entry.question }}</summary>
-        <div class="faq__answer">
-          <p class="faq__text">{{ entry.answer }}</p>
-          @if (entry.steps) {
-            <ol class="faq__steps">
-              @for (step of entry.steps; track step) {
-                <li>{{ step }}</li>
+  <div class="faq__lists">
+    @for (option of topics; track option.name) {
+      <div class="faq__list" [class.faq__list--hidden]="topic() !== option">
+        @for (entry of option.entries; track entry.question) {
+          <details class="faq__entry">
+            <summary class="faq__question">{{ entry.question }}</summary>
+            <div class="faq__answer">
+              <p class="faq__text">{{ entry.answer }}</p>
+              @if (entry.steps) {
+                <ol class="faq__steps">
+                  @for (step of entry.steps; track step) {
+                    <li>{{ step }}</li>
+                  }
+                </ol>
               }
-            </ol>
-          }
-        </div>
-      </details>
+            </div>
+          </details>
+        }
+      </div>
     }
   </div>
 </section>

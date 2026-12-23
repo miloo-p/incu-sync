@@ -36,10 +36,21 @@
     }
   }
 
+  &__lists {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   &__list {
+    grid-area: 1 / 1;
+    align-self: start;
     border: 1px solid var(--surface-border-highlight);
     border-radius: var(--radius-sm);
     background: var(--surface-panel);
+
+    &--hidden {
+      visibility: hidden;
+    }
   }
 
   &__entry + &__entry {
