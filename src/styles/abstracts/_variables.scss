@@ -163,6 +163,12 @@
   // 7. LAYOUT & CONTAINERS (REM)
   // ==========================================
   --container-content-md: 95rem;
+
+  --fold-duration: 0.55s;
+
+  @media (prefers-reduced-motion: reduce) {
+    --fold-duration: 0s;
+  }
 }
 
 // ==========================================

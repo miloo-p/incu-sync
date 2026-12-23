@@ -57,6 +57,26 @@
     border-top: 1px solid var(--surface-border-highlight);
   }
 
+  &__entry::details-content {
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    overflow: clip;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--fold-duration) ease,
+      content-visibility var(--fold-duration) allow-discrete,
+      opacity 0.1s;
+  }
+
+  &__entry[open]::details-content {
+    grid-template-rows: minmax(0, 1fr);
+    opacity: 1;
+    transition:
+      grid-template-rows var(--fold-duration) ease,
+      content-visibility var(--fold-duration) allow-discrete,
+      opacity 0.15s ease-out var(--fold-duration);
+  }
+
   &__question {
     @include disclosure-toggle;
     padding: var(--space-md) var(--space-lg);

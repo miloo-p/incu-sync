@@ -1,7 +1,6 @@
 @use '../../../styles/abstracts/mixins' as *;
 
 .tutorial {
-  --fold-duration: 0.55s;
   --strip-width: 4rem;
   --bar-height: 3.5rem;
   --led-row: 1.25rem;
@@ -13,10 +12,6 @@
   max-width: 70rem;
   margin-inline: auto;
   padding-block: var(--space-3xl);
-
-  @media (prefers-reduced-motion: reduce) {
-    --fold-duration: 0s;
-  }
 
   &__header {
     @include flexbox(row, space-between, flex-end, var(--space-md));
