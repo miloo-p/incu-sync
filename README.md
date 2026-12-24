@@ -2,6 +2,8 @@
 
 **Bridging the gap between medical hearing data and digital audio precision.**
 
+**[Live-Demo](https://miloo-p.github.io/incu-sync/)** · [Roadmap](ROADMAP.md)
+
 ## Über das Projekt
 
 IncuSync ist ein inoffizielles Konfigurationstool für Equalizer APO. Es automatisiert den komplexen Prozess, systemweite Audio-Equalizer-Einstellungen basierend auf medizinischen Messwerten vorzunehmen. Das Tool schlägt die direkte Brücke zwischen einem Tonaudiogramm und einer sofort nutzbaren Equalizer-APO-Konfigurationsdatei.
@@ -12,26 +14,54 @@ Als schwerhöriger Gamer und Mediengestalter erlebte ich einen prägenden Moment
 
 IncuSync entsteht aus dem Antrieb, diese technische Hürde abzubauen und dieses Erlebnis der absoluten Klarheit für jeden zugänglich zu machen – ohne dass tiefgreifendes Wissen über Audio-Routing oder Frequenzbänder nötig ist.
 
-## Geplante Features
+## Features
 
-- **Das Dashboard (UI):** Ein visuelles, interaktives Interface zur präzisen Eingabe der individuellen Hörschwellen (dB HL) für das linke und rechte Ohr.
-- **Die Signalverarbeitung (Logik):** Automatische Berechnung der notwendigen Verstärkungswerte (Gain) sowie des negativen Pre-Amps zur Vermeidung von Audio-Clipping, basierend auf medizinischen Standard-Anpassungsformeln.
-- **Der Export (APO-Link):** One-Click-Generierung einer fertigen `config.txt` zur direkten Einbindung in Equalizer APO.
-- **Zukunftsvision:** KI-Vision-Integration, um ärztliche Audiogramme via Bild-Upload oder Screenshot direkt einzulesen und die Parameter automatisch in die App zu übertragen.
+- **Audiogramm eingeben:** Sieben Frequenzen von 125 Hz bis 8 kHz, für jedes Ohr einzeln oder für beide zusammen. Die Werte lassen sich eintippen oder direkt in der Kurve ziehen.
+- **Anhebung berechnen:** Nach der Anpassungsformel NAL-R, mit eigenen Grenzen: höchstens 20 dB, und Werte über 60 dB HL zählen als 60. Der Pre-Amp wird automatisch so gesetzt, dass nichts übersteuert.
+- **Langsam eingewöhnen:** Ein Drehregler senkt die Anhebung auf 20 bis 80 %, solange der neue Klang noch ungewohnt ist.
+- **Vorher und nachher hören:** Der A/B-Player schaltet bei Sprache und Musik direkt im Browser zwischen Original und Korrektur um.
+- **Exportieren:** Eine fertige `config.txt` für Equalizer APO per Klick, dazu eine bebilderte Anleitung und eine FAQ.
+- **Privat bleiben:** Alles wird im Browser berechnet. Das Audiogramm wird weder gespeichert noch verschickt.
+
+## Was in der Live-Demo anders ist
+
+IncuSync arbeitet mit Hörtestdaten und könnte deshalb nach EU-Recht als Medizinprodukt gelten. Bis das geklärt ist, ist der Export in der Live-Demo ausgeschaltet, und der A/B-Player spielt nur drei typische Hörverluste statt eigener Werte.
+
+Der Export selbst ist fertig und in Equalizer APO getestet. Die Berechnung steht in [`nal-r.ts`](src/app/core/calculations/nal-r.ts), die Datei baut [`equalizer-apo.ts`](src/app/core/generators/equalizer-apo.ts).
+
+## Geplant
+
+- Website auf Deutsch und Englisch
+- Ausgleich des Kopfhörer-Frequenzgangs
+- Export für weitere Programme, zum Beispiel Peace und Voicemeeter
+- Backend mit Django für Nutzerkonten und den Hörverlauf
+- Audiogramme per Foto oder Scan einlesen
 
 ## Tech-Stack
 
-- **Frontend:** Angular, TypeScript, SCSS
-- **Design:** Custom Dark Mode UI im professionellen Studio-Hardware-Look (konzipiert in Figma)
-- **Visualisierung:** HTML5 Canvas zur dynamischen Echtzeit-Darstellung der Audiogramm-Kurven
+- **Frontend:** Angular 21 (Standalone Components, Signals), TypeScript, SCSS
+- **Audio:** Web Audio API mit einer Filterkette pro Ohr
+- **Grafik:** SVG für das Audiogramm, HTML5 Canvas für die Animationen
+- **Tests:** Vitest
+- **Deployment:** GitHub Actions und GitHub Pages
+- **Design:** Eigene dunkle Oberfläche im Look von Studio-Hardware, konzipiert in Figma
+
+## Aufbau
+
+- [`src/app/core`](src/app/core): Berechnung, Export und Audio-Wiedergabe
+- [`src/app/pages`](src/app/pages): die Seiten und ihre Bereiche, das Gerät liegt in [`app-interface`](src/app/pages/home/app-interface)
+- [`src/app/shared`](src/app/shared): wiederverwendbare Komponenten und Pipes
+- [`src/styles`](src/styles): Design-Tokens und Mixins
 
 ## Projektstatus
 
-Das Projekt entsteht als praxisnahes Utility im Rahmen meiner Weiterbildung zum Full-Stack-Entwickler. Aktuell befindet sich IncuSync in der Konzeptionsphase der Angular-Architektur und des UI-Designs.
+IncuSync entsteht im Rahmen meiner Weiterbildung zum Full-Stack-Entwickler. Eingabe, Berechnung, A/B-Player und Export sind fertig. Als Nächstes wird die Website zweisprachig, danach folgen der Kopfhörer-Ausgleich und das Backend.
 
 ## Danksagung & Disclaimer
 
 Dieses Projekt wäre ohne die herausragende Arbeit der Entwickler von Equalizer APO nicht möglich. IncuSync ist ein unabhängiges Community-Projekt und steht in keiner offiziellen Verbindung zu den Entwicklern von Equalizer APO. Es dient als eigenständiges Utility, um die Nutzung dieser großartigen Software für eine breitere Zielgruppe zugänglich zu machen.
+
+IncuSync ersetzt weder ärztlichen Rat noch eine Hörgeräte-Anpassung.
 
 <br>
 
@@ -41,6 +71,8 @@ Dieses Projekt wäre ohne die herausragende Arbeit der Entwickler von Equalizer 
 # IncuSync
 
 **Bridging the gap between medical hearing data and digital audio precision.**
+
+**[Live demo](https://miloo-p.github.io/incu-sync/)** · [Roadmap (German)](ROADMAP.md)
 
 ## About the Project
 
@@ -52,174 +84,53 @@ As a hard-of-hearing gamer and media designer, I experienced a defining moment w
 
 IncuSync was born out of the drive to remove this technical barrier and make this experience of absolute clarity accessible to everyone—without requiring in-depth knowledge of audio routing or frequency bands.
 
-## Planned Features
+## Features
 
-- **The Dashboard (UI):** A visual, interactive interface for the precise input of individual hearing thresholds (dB HL) for the left and right ear.
-- **Signal Processing (Logic):** Automatic calculation of the necessary gain values and negative pre-amp to prevent audio clipping, based on standard medical fitting formulas.
-- **The Export (APO-Link):** One-click generation of a finished `config.txt` for direct integration into Equalizer APO.
-- **Future Vision:** AI vision integration to read medical audiograms directly via image upload or screenshot, automatically transferring the parameters into the app.
+- **Enter your audiogram:** Seven frequencies from 125 Hz to 8 kHz, for each ear separately or for both at once. Type the values or drag them right in the curve.
+- **Calculate the boost:** Based on the NAL-R fitting formula, with limits of its own: never more than 20 dB, and values above 60 dB HL count as 60. The pre-amp is set automatically so that nothing clips.
+- **Get used to it slowly:** A knob lowers the boost to between 20 and 80 % while the new sound still feels unfamiliar.
+- **Hear before and after:** The A/B player switches between the original and the corrected sound right in the browser, with speech and music.
+- **Export:** A finished `config.txt` for Equalizer APO in one click, along with an illustrated setup guide and an FAQ.
+- **Stay private:** Everything is calculated in the browser. Your audiogram is neither stored nor sent anywhere.
+
+## What Is Different in the Live Demo
+
+IncuSync works with hearing test data, which could make it a medical device under EU law. Until this is clarified, the export is switched off in the live demo, and the A/B player only plays three typical hearing losses instead of your own values.
+
+The export itself is finished and tested in Equalizer APO. The calculation lives in [`nal-r.ts`](src/app/core/calculations/nal-r.ts), and [`equalizer-apo.ts`](src/app/core/generators/equalizer-apo.ts) builds the file.
+
+## Planned
+
+- Website in German and English
+- Compensation for the frequency response of your headphones
+- Export for more programs, such as Peace and Voicemeeter
+- Django backend for user accounts and hearing history
+- Reading audiograms from a photo or scan
 
 ## Tech Stack
 
-- **Frontend:** Angular, TypeScript, SCSS
-- **Design:** Custom Dark Mode UI featuring a professional studio hardware aesthetic (designed in Figma)
-- **Visualization:** HTML5 Canvas for dynamic, real-time rendering of audiogram curves
+- **Frontend:** Angular 21 (standalone components, signals), TypeScript, SCSS
+- **Audio:** Web Audio API with one filter chain per ear
+- **Graphics:** SVG for the audiogram, HTML5 Canvas for the animations
+- **Tests:** Vitest
+- **Deployment:** GitHub Actions and GitHub Pages
+- **Design:** Custom dark UI with a studio hardware look, designed in Figma
+
+## Structure
+
+- [`src/app/core`](src/app/core): calculation, export and audio playback
+- [`src/app/pages`](src/app/pages): the pages and their sections, the device is in [`app-interface`](src/app/pages/home/app-interface)
+- [`src/app/shared`](src/app/shared): reusable components and pipes
+- [`src/styles`](src/styles): design tokens and mixins
 
 ## Project Status
 
-This project is being developed as a practical utility during my transition into full-stack development. Currently, IncuSync is in the conceptual phase, focusing on Angular architecture and UI design.
+I am building IncuSync as part of my training as a full-stack developer. Input, calculation, A/B player and export are finished. Next, the website will become bilingual, followed by headphone compensation and the backend.
 
 ## Acknowledgments & Disclaimer
 
 This project would not be possible without the outstanding work of the Equalizer APO developers. IncuSync is an independent community project and is not officially affiliated with the developers of Equalizer APO. It serves as a standalone utility to make this fantastic software accessible to a broader audience.
 
+IncuSync does not replace medical advice or a hearing aid fitting.
+
 </details>
-
-```
-incu-sync
-├─ .editorconfig
-├─ .prettierrc
-├─ angular.json
-├─ package-lock.json
-├─ package.json
-├─ public
-│  ├─ assets
-│  │  ├─ fonts
-│  │  │  ├─ IBMPlexSans-VariableFont_wdth,wght.ttf
-│  │  │  └─ JetBrainsMono-VariableFont_wght.ttf
-│  │  ├─ icons
-│  │  └─ images
-│  └─ favicon.ico
-├─ README.md
-├─ ROADMAP.md
-├─ src
-│  ├─ app
-│  │  ├─ app.config.ts
-│  │  ├─ app.html
-│  │  ├─ app.routes.ts
-│  │  ├─ app.scss
-│  │  ├─ app.spec.ts
-│  │  ├─ app.ts
-│  │  ├─ core
-│  │  │  └─ services
-│  │  │     ├─ audio-context.spec.ts
-│  │  │     ├─ audio-context.ts
-│  │  │     ├─ eq-calc.spec.ts
-│  │  │     ├─ eq-calc.ts
-│  │  │     ├─ export.spec.ts
-│  │  │     └─ export.ts
-│  │  ├─ layout
-│  │  │  ├─ footer
-│  │  │  │  ├─ footer.html
-│  │  │  │  ├─ footer.scss
-│  │  │  │  ├─ footer.spec.ts
-│  │  │  │  └─ footer.ts
-│  │  │  └─ header
-│  │  │     ├─ header.html
-│  │  │     ├─ header.scss
-│  │  │     ├─ header.spec.ts
-│  │  │     └─ header.ts
-│  │  ├─ legal
-│  │  │  ├─ imprint
-│  │  │  │  ├─ imprint.html
-│  │  │  │  ├─ imprint.scss
-│  │  │  │  ├─ imprint.spec.ts
-│  │  │  │  └─ imprint.ts
-│  │  │  └─ legal-notice
-│  │  │     ├─ legal-notice.html
-│  │  │     ├─ legal-notice.scss
-│  │  │     ├─ legal-notice.spec.ts
-│  │  │     └─ legal-notice.ts
-│  │  ├─ models
-│  │  │  └─ interfaces.ts
-│  │  ├─ pages
-│  │  │  ├─ home
-│  │  │  │  ├─ app-interface
-│  │  │  │  │  ├─ ab-player
-│  │  │  │  │  │  ├─ ab-player.html
-│  │  │  │  │  │  ├─ ab-player.scss
-│  │  │  │  │  │  ├─ ab-player.spec.ts
-│  │  │  │  │  │  └─ ab-player.ts
-│  │  │  │  │  ├─ app-interface.html
-│  │  │  │  │  ├─ app-interface.scss
-│  │  │  │  │  ├─ app-interface.spec.ts
-│  │  │  │  │  ├─ app-interface.ts
-│  │  │  │  │  ├─ canvas-graph
-│  │  │  │  │  │  ├─ canvas-graph.html
-│  │  │  │  │  │  ├─ canvas-graph.scss
-│  │  │  │  │  │  ├─ canvas-graph.spec.ts
-│  │  │  │  │  │  └─ canvas-graph.ts
-│  │  │  │  │  └─ fader-panel
-│  │  │  │  │     ├─ fader-panel.html
-│  │  │  │  │     ├─ fader-panel.scss
-│  │  │  │  │     ├─ fader-panel.spec.ts
-│  │  │  │  │     └─ fader-panel.ts
-│  │  │  │  ├─ hero
-│  │  │  │  │  ├─ hero.html
-│  │  │  │  │  ├─ hero.scss
-│  │  │  │  │  ├─ hero.spec.ts
-│  │  │  │  │  └─ hero.ts
-│  │  │  │  ├─ home.html
-│  │  │  │  ├─ home.scss
-│  │  │  │  ├─ home.spec.ts
-│  │  │  │  ├─ home.ts
-│  │  │  │  ├─ share-story
-│  │  │  │  │  ├─ share-story.html
-│  │  │  │  │  ├─ share-story.scss
-│  │  │  │  │  ├─ share-story.spec.ts
-│  │  │  │  │  └─ share-story.ts
-│  │  │  │  └─ thanks
-│  │  │  │     ├─ thanks.html
-│  │  │  │     ├─ thanks.scss
-│  │  │  │     ├─ thanks.spec.ts
-│  │  │  │     └─ thanks.ts
-│  │  │  ├─ stories
-│  │  │  │  ├─ stories.html
-│  │  │  │  ├─ stories.scss
-│  │  │  │  ├─ stories.spec.ts
-│  │  │  │  └─ stories.ts
-│  │  │  └─ tutorial
-│  │  │     ├─ tutorial.html
-│  │  │     ├─ tutorial.scss
-│  │  │     ├─ tutorial.spec.ts
-│  │  │     └─ tutorial.ts
-│  │  └─ shared
-│  │     ├─ components
-│  │     │  ├─ custom-slider
-│  │     │  │  ├─ custom-slider.html
-│  │     │  │  ├─ custom-slider.scss
-│  │     │  │  ├─ custom-slider.spec.ts
-│  │     │  │  └─ custom-slider.ts
-│  │     │  └─ export-btn
-│  │     │     ├─ export-btn.html
-│  │     │     ├─ export-btn.scss
-│  │     │     ├─ export-btn.spec.ts
-│  │     │     └─ export-btn.ts
-│  │     └─ pipes
-│  │        ├─ dbhl-pipe.spec.ts
-│  │        ├─ dbhl-pipe.ts
-│  │        ├─ frequency-pipe.spec.ts
-│  │        ├─ frequency-pipe.ts
-│  │        ├─ gain-pipe.spec.ts
-│  │        └─ gain-pipe.ts
-│  ├─ environments
-│  │  ├─ environment.development.ts
-│  │  └─ environment.ts
-│  ├─ index.html
-│  ├─ main.ts
-│  ├─ styles
-│  │  ├─ abstracts
-│  │  │  ├─ _mixins.scss
-│  │  │  ├─ _typography.scss
-│  │  │  └─ _variables.scss
-│  │  ├─ base
-│  │  │  ├─ _base.scss
-│  │  │  └─ _reset.scss
-│  │  └─ utils
-│  │     └─ _utilities.scss
-│  └─ styles.scss
-├─ tsconfig.app.json
-├─ tsconfig.json
-└─ tsconfig.spec.json
-
-```
