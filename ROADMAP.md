@@ -66,8 +66,9 @@ IncuSync überbrückt die Lücke zwischen klinischer Audiometrie (Tonaudiogramme
 - [x] Dynamisches Patching: Fader-Bewegungen aktualisieren die `gain.value`-Parameter der jeweiligen Biquad-Filter ohne Audio-Dropouts.
 - [x] Bypass-Schalter (Clean vs. Calibrated) für den direkten A/B-Hörvergleich im Browser.
 
-> **Edit:** Umgesetzt als Tastenreihe im Panel (`AbPlayer`), den Klang macht der Service `AbPlayback`.
+> **Edit:** Umgesetzt als schmale Anzeige im Panel (`AbPlayer`), den Klang macht der Service `AbPlayback`.
 
+- Aussehen wie die Kurve darüber, beide nutzen das Mixin `glass-display`. Vorher waren es acht Tasten und zwei Textblöcke im Gerät. Der Hinweis zum Hören steht jetzt als Zeile unter dem Gerät. In der Demo erklärt eine Notiz am „i“ neben „Hearing loss“, warum der Player nur typische Hörverluste abspielt.
 - Klangweg: Aufnahme → Pre-Amp → pro Ohr 7 Glockenfilter (`EqCalc.filters`). „Original“ setzt alle Filter auf 0 dB, dann ändern sie nichts. Es gibt also nur eine Kette, und beim Umschalten springt nichts.
 - Der Pre-Amp gilt für beide Versionen, der Bass bleibt gleich laut. Gemessen mit beiden Aufnahmen und fünf Audiogrammen: Spitze höchstens −3.6 dB, nichts übersteuert.
 - Start mit „Corrected“, der lauteren Version. Wer dort die Lautstärke einstellt, erlebt beim Umschalten nur leiser.

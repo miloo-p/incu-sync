@@ -20,6 +20,9 @@ describe('AbPlayer', () => {
       (key) => (key.getAttribute('aria-label') ?? key.textContent?.trim()) === name,
     )!;
 
+  const shownValues = () =>
+    [...element.querySelectorAll('.ab-player__value')].map((value) => value.textContent);
+
   afterEach(() => {
     environment.exportEnabled = true;
   });
@@ -36,7 +39,7 @@ describe('AbPlayer', () => {
     // Prüfen
     expect(before).toBe(true);
     expect(findKey('Play').disabled).toBe(false);
-    expect(findKey('Mild')).toBeUndefined();
+    expect(findKey('Next hearing loss')).toBeUndefined();
   });
 
   it('switches the recording while playing, but does not start one by itself', async () => {
@@ -47,10 +50,10 @@ describe('AbPlayer', () => {
     await createPlayer();
 
     // Ausführen
-    findKey('Music').click();
+    findKey('Next recording').click();
     const callsWhilePaused = play.mock.calls.length;
     findKey('Play').click();
-    findKey('Speech').click();
+    findKey('Next recording').click();
 
     // Prüfen
     expect(callsWhilePaused).toBe(0);
@@ -60,15 +63,15 @@ describe('AbPlayer', () => {
   it('starts with the corrected sound and switches to the original', async () => {
     // Vorbereiten
     await createPlayer();
-    const before = findKey('B Corrected').getAttribute('aria-pressed');
+    const before = findKey('Corrected sound').getAttribute('aria-checked');
 
     // Ausführen
-    findKey('A Original').click();
+    findKey('Corrected sound').click();
     await fixture.whenStable();
 
     // Prüfen
     expect(before).toBe('true');
-    expect(findKey('B Corrected').getAttribute('aria-pressed')).toBe('false');
+    expect(findKey('Corrected sound').getAttribute('aria-checked')).toBe('false');
     expect(TestBed.inject(AbPlayback).corrected()).toBe(false);
   });
 
@@ -81,7 +84,7 @@ describe('AbPlayer', () => {
     await createPlayer();
 
     // Ausführen
-    findKey('Mild').click();
+    findKey('Next hearing loss').click();
     await fixture.whenStable();
     const withExample = findKey('Play').disabled;
     playback.playing.set(true);
@@ -92,7 +95,24 @@ describe('AbPlayer', () => {
     expect(withExample).toBe(false);
     expect(eqService.leftEarDb()).toEqual([5, 10, 15, 19, 60, 31, 38]);
     expect(findKey('Play').disabled).toBe(true);
-    expect(findKey('Mild').getAttribute('aria-pressed')).toBe('false');
+    expect(shownValues()).toEqual(['Speech', 'Select']);
     expect(pause).toHaveBeenCalled();
+  });
+
+  it('steps through the example hearing losses and starts over at both ends', async () => {
+    // Vorbereiten
+    environment.exportEnabled = false;
+    await createPlayer();
+    const shown: (string | null)[] = [];
+
+    // Ausführen
+    for (const key of ['Previous', 'Next', 'Next', 'Previous', 'Previous']) {
+      findKey(`${key} hearing loss`).click();
+      await fixture.whenStable();
+      shown.push(shownValues()[1]);
+    }
+
+    // Prüfen
+    expect(shown).toEqual(['Strong', 'Mild', 'Moderate', 'Mild', 'Strong']);
   });
 });

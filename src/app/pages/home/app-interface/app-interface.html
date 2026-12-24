@@ -104,6 +104,10 @@
     </div>
   </section>
 </div>
+<p class="interface-hint">
+  {{ exportEnabled ? 'Enter your values' : 'Pick a hearing loss' }}, put on your headphones and
+  start quiet. If Equalizer APO is running, switch it off first, or you hear the boost twice.
+</p>
 <section class="export-container">
   <div class="export-container__wrapper">
     <div>
@@ -147,8 +151,11 @@
             <p class="export-container__reason-text">
               IncuSync works with hearing test data. Under EU law, that could make it a medical
               device, and this has to be clarified before anyone can download a config. Until then,
-              feel free to try everything else: enter values, switch between both ears and watch
-              the curve change.
+              feel free to try everything else: enter values, switch between both ears and watch the
+              curve change. The export itself already works, and you can see the code
+              <a href="https://github.com/miloo-p/incu-sync" target="_blank" rel="noopener"
+                >on GitHub</a
+              >.
             </p>
           </details>
           <figure class="export-container__example">

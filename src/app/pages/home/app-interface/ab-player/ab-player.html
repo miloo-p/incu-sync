@@ -1,73 +1,85 @@
-<section class="ab-player" aria-label="A/B player">
+<section class="ab-player" [class.ab-player--examples]="!playsOwnValues" aria-label="A/B player">
+  <button
+    type="button"
+    class="ab-player__play"
+    aria-label="Play"
+    [attr.aria-pressed]="playback.playing()"
+    [disabled]="!canPlay()"
+    (click)="togglePlay()"
+  >
+    <svg class="ab-player__icon" viewBox="0 0 16 16" aria-hidden="true">
+      <path [attr.d]="playback.playing() ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'" />
+    </svg>
+  </button>
+
+  <div class="ab-player__picker" role="group" aria-label="Recording">
+    <button
+      type="button"
+      class="ab-player__arrow"
+      aria-label="Previous recording"
+      (click)="stepTrack(-1)"
+    ></button>
+    <span class="ab-player__caption">Recording</span>
+    <span class="ab-player__value" aria-live="polite">{{ track().name }}</span>
+    <button
+      type="button"
+      class="ab-player__arrow ab-player__arrow--next"
+      aria-label="Next recording"
+      (click)="stepTrack(1)"
+    ></button>
+  </div>
+
   @if (!playsOwnValues) {
-    <div class="ab-player__examples">
-      <p class="ab-player__hint">
-        This demo only plays typical hearing losses. The full app will use the values you enter.
-      </p>
-      <div class="ab-player__keys" role="group" aria-label="Example hearing loss">
-        @for (example of examples; track example.name) {
-          <button
-            type="button"
-            class="ab-player__key"
-            [attr.aria-pressed]="activeExample() === example"
-            (click)="eqService.setBothEars(example.thresholds)"
-          >
-            {{ example.name }}
-          </button>
-        }
-      </div>
+    <div class="ab-player__picker" role="group" aria-label="Hearing loss">
+      <button
+        type="button"
+        class="ab-player__arrow"
+        aria-label="Previous hearing loss"
+        (click)="stepExample(-1)"
+      ></button>
+      <button
+        #info
+        type="button"
+        class="ab-player__caption ab-player__info"
+        aria-label="Hearing loss info"
+        aria-describedby="ab-player-note"
+        (keydown.escape)="info.blur()"
+      >
+        Hearing loss
+        <span class="ab-player__mark" aria-hidden="true">i</span>
+      </button>
+      <span class="ab-player__value" aria-live="polite">{{
+        activeExample()?.name ?? 'Select'
+      }}</span>
+      <button
+        type="button"
+        class="ab-player__arrow ab-player__arrow--next"
+        aria-label="Next hearing loss"
+        (click)="stepExample(1)"
+      ></button>
     </div>
   }
 
-  <div class="ab-player__deck">
-    <button
-      type="button"
-      class="ab-player__key ab-player__key--play"
-      aria-label="Play"
-      [attr.aria-pressed]="playback.playing()"
-      [disabled]="!canPlay()"
-      (click)="togglePlay()"
-    >
-      <svg class="ab-player__icon" viewBox="0 0 16 16" aria-hidden="true">
-        <path [attr.d]="playback.playing() ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'" />
-      </svg>
-    </button>
-
-    <div class="ab-player__keys" role="group" aria-label="Version">
-      <button
-        type="button"
-        class="ab-player__key"
-        [attr.aria-pressed]="!playback.corrected()"
-        (click)="playback.corrected.set(false)"
-      >
-        A Original
-      </button>
-      <button
-        type="button"
-        class="ab-player__key"
-        [attr.aria-pressed]="playback.corrected()"
-        (click)="playback.corrected.set(true)"
-      >
-        B Corrected
-      </button>
-    </div>
-
-    <div class="ab-player__keys" role="group" aria-label="Recording">
-      @for (option of tracks; track option.name) {
-        <button
-          type="button"
-          class="ab-player__key"
-          [attr.aria-pressed]="track() === option"
-          (click)="selectTrack(option)"
-        >
-          {{ option.name }}
-        </button>
-      }
-    </div>
-  </div>
-
-  <p class="ab-player__hint">
-    {{ playsOwnValues ? 'Enter your values' : 'Pick a hearing loss' }}, put on your headphones and
-    start quiet. If Equalizer APO is running, switch it off first, or you hear the boost twice.
-  </p>
+  <button
+    type="button"
+    class="ab-player__fader"
+    role="switch"
+    aria-label="Corrected sound"
+    [attr.aria-checked]="playback.corrected()"
+    (click)="playback.corrected.set(!playback.corrected())"
+  >
+    <span class="ab-player__caption">{{ playback.corrected() ? 'Corrected' : 'Original' }}</span>
+    <span class="ab-player__rail">
+      <span class="ab-player__side" [class.ab-player__side--on]="!playback.corrected()">A</span>
+      <span class="ab-player__track"></span>
+      <span class="ab-player__side" [class.ab-player__side--on]="playback.corrected()">B</span>
+    </span>
+  </button>
 </section>
+
+@if (!playsOwnValues) {
+  <p class="ab-player__note" id="ab-player-note" role="tooltip">
+    This demo only plays typical hearing losses. The full app will use your own values, once it is
+    clear whether IncuSync counts as a medical device under EU law.
+  </p>
+}
